@@ -13,7 +13,21 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta http-equiv="refresh" content="0; url=v3/">
-<script>location.replace("v3/" + location.search + location.hash);</script>
+<script>
+// 첫 주소 방문도 GoatCounter에 남긴다(어디서 왔는지 = 원래 referrer). v3로 바로 넘어가므로 count.js 대신 비콘을 먼저 보낸다.
+(function () {
+  try {
+    var u = "https://notrix.goatcounter.com/count?p=" + encodeURIComponent("/") +
+      "&t=" + encodeURIComponent(document.title) +
+      "&r=" + encodeURIComponent(document.referrer) +
+      "&q=" + encodeURIComponent(location.search) +
+      "&s=" + [screen.width, screen.height, window.devicePixelRatio || 1].join(",") +
+      "&rnd=" + Math.random().toString(36).slice(2);
+    if (navigator.sendBeacon) navigator.sendBeacon(u); else new Image().src = u;
+  } catch (e) {}
+  location.replace("v3/" + location.search + location.hash);
+})();
+</script>
 <style>body{margin:0;background:#fff;color:#333;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}a{color:#3b6fd8}</style>
 </head>
 <body>
