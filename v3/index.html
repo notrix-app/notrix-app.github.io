@@ -74,6 +74,10 @@ h1 { margin: 22px 0 18px; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.16
 .hero .sub strong { color: var(--text); font-weight: 700; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .meta { margin-top: 24px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.hero-quote { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.7); color: var(--text); text-decoration: none; font-size: 14.5px; }
+.hero-quote q { quotes: "\201C" "\201D"; font-weight: 600; }
+.hero-quote q::before, .hero-quote q::after { color: var(--accent); font-weight: 800; }
+.hero-quote span { color: var(--dim); font-size: 12.5px; }
 .meta span::before { content: "✓"; margin-right: 6px; color: var(--ai2); font-weight: 800; }
 .shot-wrap { position: relative; perspective: 2200px; margin-right: -12vw; }
 .shot { position: relative; transform-origin: 0% 50%; will-change: transform; padding: 14px; border-radius: 34px; background: #1a1c21;
@@ -230,6 +234,17 @@ section { position: relative; }
 }
 
 /* faq */
+.review-sec { padding: 96px 0 104px; }
+.reviews { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.review { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px 24px 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 18px; }
+.review.big { grid-column: 1 / -1; padding: 34px 32px; }
+.review q { quotes: "\201C" "\201D"; font-size: 18px; line-height: 1.6; font-weight: 600; letter-spacing: -0.01em; }
+.review.big q { font-size: clamp(20px, 2.6vw, 26px); font-weight: 700; }
+.review q::before, .review q::after { color: var(--accent); font-weight: 800; }
+.review .who { display: flex; align-items: center; gap: 10px; color: var(--dim); font-size: 14px; margin-top: auto; }
+.review .tag { margin-left: auto; background: var(--soft); border: 1px solid var(--line); color: var(--muted); font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+.review-note { color: var(--dim); font-size: 13px; margin: 22px 0 0; text-align: center; }
+@media (max-width: 760px) { .reviews { grid-template-columns: 1fr; } }
 .faq-sec { padding: 96px 0 110px; background: var(--soft); }
 .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
 details { border-bottom: 1px solid var(--line); padding: 20px 4px; }
@@ -293,6 +308,7 @@ footer .links { display: flex; gap: 20px; opacity: .7; }
         <a class="btn btn-ghost" href="#features">기능 둘러보기</a>
       </div>
       <div class="meta rise" style="--d:.32s"><span>무료</span><span>iPad · Mac · iPhone</span><span>AI 따로 가입 필요 없음</span></div>
+      <a class="hero-quote rise" style="--d:.4s" href="#reviews"><q>헷갈리던 게 있었는데, 이거 보고 해결했어요.</q><span>강의 영상 시청 후기</span></a>
     </div>
     <div class="shot-wrap pt rise" style="--d:.3s">
       <div>
@@ -316,6 +332,22 @@ footer .links { display: flex; gap: 20px; opacity: .7; }
 <section class="statement">
   <div class="wrap">
     <p class="words">막혀서 AI에게 물어봐도, 글로 길게 늘어놓은 답은 읽다가 더 헷갈려요. 그래서 Notrix는 <mark>자료</mark> <mark>위에</mark> <mark>직접</mark> <mark>그려서</mark> <mark>설명해요.</mark></p>
+  </div>
+</section>
+
+<section class="review-sec" id="reviews">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="label">먼저 본 학생들의 반응</span>
+      <h2>헷갈리던 부분이,<br>영상 하나로 풀렸어요</h2>
+      <p>Notrix의 잉키가 만든 일반수학2 강의 영상을 본 학생들이 남긴 말이에요.</p>
+    </div>
+    <div class="reviews rv">
+      <div class="review big"><q>수업 시간에 들었는데도 헷갈리던 게 있었는데, 이거 보고 해결했어요.</q><div class="who">익명 학생<span class="tag">강의 영상 시청 후기</span></div></div>
+      <div class="review"><q>마지막 장이 헷갈렸는데 감사해요.</q><div class="who">익명 학생<span class="tag">시청 후기</span></div></div>
+      <div class="review"><q>고맙습니다. The Goat.</q><div class="who">익명 학생<span class="tag">시청 후기</span></div></div>
+    </div>
+    <p class="review-note">대학 커뮤니티에 올린 강의 영상에 달린 댓글을 옮겼어요. 교수님 이름 등 개인 정보는 뺐어요.</p>
   </div>
 </section>
 
