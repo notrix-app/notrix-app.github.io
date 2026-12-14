@@ -1,41 +1,31 @@
 {
-  "version": 1,
+  "version": 2,
+  "folders": [
+    {"id": "calculus", "name": "미적분학(일반수학)"},
+    {"id": "linear-algebra", "name": "선형대수학"},
+    {"id": "engineering-math", "name": "공업수학"},
+    {"id": "probability", "name": "확률과 통계"},
+    {"id": "physics", "name": "일반물리학"},
+    {"id": "circuits", "name": "회로이론"}
+  ],
   "materials": [
-    {
-      "id": "math2-1",
-      "title": "일반수학2 1편 - 삼중적분과 변수변환",
-      "subject": "일반수학2",
-      "pages": 9,
-      "pdf": "materials/files/math2-1.pdf",
-      "preview": "materials/previews/math2-1.jpg",
-      "video": ""
-    },
-    {
-      "id": "math2-2",
-      "title": "일반수학2 2편 - 곡면과 면적분",
-      "subject": "일반수학2",
-      "pages": 9,
-      "pdf": "materials/files/math2-2.pdf",
-      "preview": "materials/previews/math2-2.jpg",
-      "video": ""
-    },
-    {
-      "id": "math2-3",
-      "title": "일반수학2 3편 - 벡터장과 선적분·면적분",
-      "subject": "일반수학2",
-      "pages": 10,
-      "pdf": "materials/files/math2-3.pdf",
-      "preview": "materials/previews/math2-3.jpg",
-      "video": ""
-    },
-    {
-      "id": "math2-4",
-      "title": "일반수학2 4편 - 적분정리",
-      "subject": "일반수학2",
-      "pages": 10,
-      "pdf": "materials/files/math2-4.pdf",
-      "preview": "materials/previews/math2-4.jpg",
-      "video": ""
-    }
+    {"id": "calc-01", "title": "미적분학 1편 - 함수와 극한", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-01.pdf", "preview": "materials/previews/calc-01.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-02", "title": "미적분학 2편 - 미분", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-02.pdf", "preview": "materials/previews/calc-02.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-03", "title": "미적분학 3편 - 미분의 응용", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-03.pdf", "preview": "materials/previews/calc-03.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-04", "title": "미적분학 4편 - 적분", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-04.pdf", "preview": "materials/previews/calc-04.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-05", "title": "미적분학 5편 - 적분의 응용", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-05.pdf", "preview": "materials/previews/calc-05.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-06", "title": "미적분학 6편 - 적분법", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-06.pdf", "preview": "materials/previews/calc-06.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-07", "title": "미적분학 7편 - 수열과 급수", "subject": "미적분학", "pages": 11, "pdf": "materials/files/calc-07.pdf", "preview": "materials/previews/calc-07.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-08", "title": "미적분학 8편 - 멱급수와 테일러 급수", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-08.pdf", "preview": "materials/previews/calc-08.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-09", "title": "미적분학 9편 - 매개방정식과 극좌표", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-09.pdf", "preview": "materials/previews/calc-09.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-10", "title": "미적분학 10편 - 벡터와 공간기하", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-10.pdf", "preview": "materials/previews/calc-10.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-11", "title": "미적분학 11편 - 벡터함수와 공간곡선", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-11.pdf", "preview": "materials/previews/calc-11.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-12", "title": "미적분학 12편 - 편미분", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-12.pdf", "preview": "materials/previews/calc-12.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-13", "title": "미적분학 13편 - 다변수 함수의 극값", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-13.pdf", "preview": "materials/previews/calc-13.jpg", "video": "", "folder": "calculus"},
+    {"id": "calc-14", "title": "미적분학 14편 - 이중적분", "subject": "미적분학", "pages": 10, "pdf": "materials/files/calc-14.pdf", "preview": "materials/previews/calc-14.jpg", "video": "", "folder": "calculus"},
+    {"id": "math2-1", "title": "일반수학2 1편 - 삼중적분과 변수변환", "subject": "일반수학2", "pages": 9, "pdf": "materials/files/math2-1.pdf", "preview": "materials/previews/math2-1.jpg", "video": "", "folder": "calculus"},
+    {"id": "math2-2", "title": "일반수학2 2편 - 곡면과 면적분", "subject": "일반수학2", "pages": 9, "pdf": "materials/files/math2-2.pdf", "preview": "materials/previews/math2-2.jpg", "video": "", "folder": "calculus"},
+    {"id": "math2-3", "title": "일반수학2 3편 - 벡터장과 선적분·면적분", "subject": "일반수학2", "pages": 10, "pdf": "materials/files/math2-3.pdf", "preview": "materials/previews/math2-3.jpg", "video": "", "folder": "calculus"},
+    {"id": "math2-4", "title": "일반수학2 4편 - 적분정리", "subject": "일반수학2", "pages": 10, "pdf": "materials/files/math2-4.pdf", "preview": "materials/previews/math2-4.jpg", "video": "", "folder": "calculus"}
   ]
 }
