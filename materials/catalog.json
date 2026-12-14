@@ -38,6 +38,18 @@
     {"id": "linalg-09", "title": "선형대수학 9편 - 고윳값과 고유벡터", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-09.pdf", "preview": "materials/previews/linalg-09.jpg", "video": "", "folder": "linear-algebra"},
     {"id": "linalg-10", "title": "선형대수학 10편 - 대각화", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-10.pdf", "preview": "materials/previews/linalg-10.jpg", "video": "", "folder": "linear-algebra"},
     {"id": "linalg-11", "title": "선형대수학 11편 - 대칭행렬과 이차형식", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-11.pdf", "preview": "materials/previews/linalg-11.jpg", "video": "", "folder": "linear-algebra"},
-    {"id": "linalg-12", "title": "선형대수학 12편 - 특잇값 분해", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-12.pdf", "preview": "materials/previews/linalg-12.jpg", "video": "", "folder": "linear-algebra"}
+    {"id": "linalg-12", "title": "선형대수학 12편 - 특잇값 분해", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-12.pdf", "preview": "materials/previews/linalg-12.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "engmath-01", "title": "공업수학 1편 - 1계 미분방정식", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-01.pdf", "preview": "materials/previews/engmath-01.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-02", "title": "공업수학 2편 - 2계 선형 미분방정식", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-02.pdf", "preview": "materials/previews/engmath-02.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-03", "title": "공업수학 3편 - 비제차 미분방정식", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-03.pdf", "preview": "materials/previews/engmath-03.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-04", "title": "공업수학 4편 - 진동과 공진", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-04.pdf", "preview": "materials/previews/engmath-04.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-05", "title": "공업수학 5편 - 연립 미분방정식", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-05.pdf", "preview": "materials/previews/engmath-05.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-06", "title": "공업수학 6편 - 급수해", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-06.pdf", "preview": "materials/previews/engmath-06.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-07", "title": "공업수학 7편 - 라플라스 변환", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-07.pdf", "preview": "materials/previews/engmath-07.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-08", "title": "공업수학 8편 - 라플라스 변환의 응용", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-08.pdf", "preview": "materials/previews/engmath-08.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-09", "title": "공업수학 9편 - 푸리에 급수", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-09.pdf", "preview": "materials/previews/engmath-09.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-10", "title": "공업수학 10편 - 푸리에 변환", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-10.pdf", "preview": "materials/previews/engmath-10.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-11", "title": "공업수학 11편 - 편미분방정식", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-11.pdf", "preview": "materials/previews/engmath-11.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "engmath-12", "title": "공업수학 12편 - 복소함수와 유수 정리", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-12.pdf", "preview": "materials/previews/engmath-12.jpg", "video": "", "folder": "engineering-math"}
   ]
 }
