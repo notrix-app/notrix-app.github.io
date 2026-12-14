@@ -26,6 +26,18 @@
     {"id": "math2-1", "title": "일반수학2 1편 - 삼중적분과 변수변환", "subject": "일반수학2", "pages": 9, "pdf": "materials/files/math2-1.pdf", "preview": "materials/previews/math2-1.jpg", "video": "", "folder": "calculus"},
     {"id": "math2-2", "title": "일반수학2 2편 - 곡면과 면적분", "subject": "일반수학2", "pages": 9, "pdf": "materials/files/math2-2.pdf", "preview": "materials/previews/math2-2.jpg", "video": "", "folder": "calculus"},
     {"id": "math2-3", "title": "일반수학2 3편 - 벡터장과 선적분·면적분", "subject": "일반수학2", "pages": 10, "pdf": "materials/files/math2-3.pdf", "preview": "materials/previews/math2-3.jpg", "video": "", "folder": "calculus"},
-    {"id": "math2-4", "title": "일반수학2 4편 - 적분정리", "subject": "일반수학2", "pages": 10, "pdf": "materials/files/math2-4.pdf", "preview": "materials/previews/math2-4.jpg", "video": "", "folder": "calculus"}
+    {"id": "math2-4", "title": "일반수학2 4편 - 적분정리", "subject": "일반수학2", "pages": 10, "pdf": "materials/files/math2-4.pdf", "preview": "materials/previews/math2-4.jpg", "video": "", "folder": "calculus"},
+    {"id": "linalg-01", "title": "선형대수학 1편 - 연립일차방정식과 소거법", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-01.pdf", "preview": "materials/previews/linalg-01.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-02", "title": "선형대수학 2편 - 행렬 연산과 역행렬", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-02.pdf", "preview": "materials/previews/linalg-02.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-03", "title": "선형대수학 3편 - 행렬식", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-03.pdf", "preview": "materials/previews/linalg-03.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-04", "title": "선형대수학 4편 - 벡터공간과 부분공간", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-04.pdf", "preview": "materials/previews/linalg-04.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-05", "title": "선형대수학 5편 - 일차독립, 기저, 차원", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-05.pdf", "preview": "materials/previews/linalg-05.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-06", "title": "선형대수학 6편 - 선형변환", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-06.pdf", "preview": "materials/previews/linalg-06.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-07", "title": "선형대수학 7편 - 내적과 직교성", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-07.pdf", "preview": "materials/previews/linalg-07.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-08", "title": "선형대수학 8편 - 최소제곱법", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-08.pdf", "preview": "materials/previews/linalg-08.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-09", "title": "선형대수학 9편 - 고윳값과 고유벡터", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-09.pdf", "preview": "materials/previews/linalg-09.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-10", "title": "선형대수학 10편 - 대각화", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-10.pdf", "preview": "materials/previews/linalg-10.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-11", "title": "선형대수학 11편 - 대칭행렬과 이차형식", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-11.pdf", "preview": "materials/previews/linalg-11.jpg", "video": "", "folder": "linear-algebra"},
+    {"id": "linalg-12", "title": "선형대수학 12편 - 특잇값 분해", "subject": "선형대수학", "pages": 10, "pdf": "materials/files/linalg-12.pdf", "preview": "materials/previews/linalg-12.jpg", "video": "", "folder": "linear-algebra"}
   ]
 }
