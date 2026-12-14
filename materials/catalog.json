@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "materials": [
+    {
+      "id": "math2-1",
+      "title": "일반수학2 1편 - 삼중적분과 변수변환",
+      "subject": "일반수학2",
+      "pages": 9,
+      "pdf": "materials/files/math2-1.pdf",
+      "preview": "materials/previews/math2-1.jpg",
+      "video": ""
+    },
+    {
+      "id": "math2-2",
+      "title": "일반수학2 2편 - 곡면과 면적분",
+      "subject": "일반수학2",
+      "pages": 9,
+      "pdf": "materials/files/math2-2.pdf",
+      "preview": "materials/previews/math2-2.jpg",
+      "video": ""
+    },
+    {
+      "id": "math2-3",
+      "title": "일반수학2 3편 - 벡터장과 선적분·면적분",
+      "subject": "일반수학2",
+      "pages": 10,
+      "pdf": "materials/files/math2-3.pdf",
+      "preview": "materials/previews/math2-3.jpg",
+      "video": ""
+    },
+    {
+      "id": "math2-4",
+      "title": "일반수학2 4편 - 적분정리",
+      "subject": "일반수학2",
+      "pages": 10,
+      "pdf": "materials/files/math2-4.pdf",
+      "preview": "materials/previews/math2-4.jpg",
+      "video": ""
+    }
+  ]
+}
