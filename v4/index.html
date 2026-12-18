@@ -54,7 +54,7 @@ img,video{display:block;max-width:100%}
 .hero .cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .hero .cta .pill-btn,.hero .cta .ghost-btn{font-size:17px;padding:16px 28px}
 .hero .ghost-btn{background:rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.hero-inky{position:absolute;left:50%;bottom:-3%;width:clamp(200px,24vw,340px);transform:translateX(-50%);z-index:4;will-change:transform}
+.hero-inky{position:absolute;left:50%;bottom:1%;width:clamp(200px,24vw,340px);transform:translateX(-50%);z-index:4;will-change:transform}
 .hero-inky svg{width:100%;height:auto;overflow:visible}
 .hero-inky .bob{animation:bob 5s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
@@ -93,6 +93,35 @@ h2{font-size:clamp(32px,4.4vw,56px);line-height:1.16;letter-spacing:-.04em;font-
 .card.half .media{margin:0 18px 18px;border-radius:20px}
 .media video{width:100%;height:100%;object-fit:cover}
 
+/* 3D 카드: 앱의 3D 창처럼 직접 돌려 보기 */
+.card.space{grid-template-columns:1fr 1.35fr}
+.card .try{font-size:15px;font-weight:600;color:var(--violet)}
+.card.note .txt{padding-bottom:clamp(30px,3.6vw,52px)}
+.sp-win{margin:18px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 24px 50px -36px rgba(40,30,80,.35);overflow:hidden;min-width:0}
+.sp-head{display:flex;align-items:center;gap:8px;padding:12px 14px 12px 16px;border-bottom:1px solid var(--line)}
+.sp-head b{display:flex;align-items:center;gap:7px;font-size:15px;margin-right:auto}
+.sp-head b svg{width:18px;height:18px;fill:none;stroke:#2952db;stroke-width:2;stroke-linejoin:round}
+.sp-seg{display:flex;background:#F2F0EC;border-radius:10px;padding:3px}
+.sp-seg button{font:inherit;font-size:13px;font-weight:700;border:0;background:none;color:var(--sub);padding:5px 12px;border-radius:8px;cursor:pointer}
+.sp-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sp-stage{position:relative;background:radial-gradient(rgba(20,21,25,.08) 1.2px,transparent 1.2px) 0 0/22px 22px}
+.sp-svg{display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sp-svg.drag{cursor:grabbing}
+.sp-svg text{font-family:"Times New Roman","STIX Two Text",serif;font-style:italic}
+.sp-svg text.p{font-family:inherit;font-style:normal;font-weight:700}
+.sp-hint{position:absolute;left:14px;top:12px;font-size:12.5px;color:var(--sub);background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px var(--line);border-radius:99px;padding:5px 11px;pointer-events:none}
+.sp-say{position:absolute;right:12px;bottom:10px;display:flex;align-items:flex-end;gap:6px;max-width:58%;pointer-events:none}
+.sp-bub{background:#fff;border-radius:16px 16px 4px 16px;padding:10px 13px;font-size:14px;line-height:1.5;box-shadow:inset 0 0 0 1px var(--line),0 10px 24px -14px rgba(40,30,80,.35)}
+.sp-bub .nw{white-space:nowrap}
+.sp-inky{flex:0 0 46px}.sp-inky svg{width:100%;height:auto}
+.sp-ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:12px 16px 16px;border-top:1px solid var(--line)}
+.sp-ctl label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.sp-ctl output{font-weight:700;margin-left:4px}
+.sp-ctl input{flex:0 0 100%;width:100%;margin:0}
+.c-r input{accent-color:#2952db}.c-t input{accent-color:#db5c0f}.c-p input{accent-color:#008582}
+.c-r{color:#2952db}.c-t{color:#db5c0f}.c-p{color:#008582}
+@media (max-width:960px){.card.space{grid-template-columns:1fr}.card.space .sp-win{margin-top:0}}
+@media (max-width:560px){.sp-say{max-width:72%}.sp-bub{font-size:13px}.sp-ctl{gap:10px;padding:10px 12px 14px}.sp-ctl label{font-size:13px}}
 /* 이야기 */
 .story{background:var(--cream);margin:0 12px;border-radius:var(--radius)}
 .story-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:40px}
@@ -228,21 +257,50 @@ footer{padding:48px 20px 60px}
           </div>
           <div class="media"><video src="../assets/inky-explain-wide.mp4" poster="../assets/inky-explain-wide-poster.webp" muted loop playsinline preload="none"></video></div>
         </article>
-        <article class="card half reveal">
+        <article class="card big space reveal" id="space">
+          <div class="txt">
+            <span class="tag">3D</span>
+            <h3>평면으로 안 보이면,<br>3D로 돌려 봐요</h3>
+            <p>구면좌표, 벡터, 구처럼 머릿속으로 그리기 힘든 건 잉키가 3D로 띄워서 설명해요.</p>
+            <ul>
+              <li>손가락으로 돌려 보고, 점 P를 직접 옮겨요</li>
+              <li>θ, φ를 말할 때 그 각이 바로 그려져요</li>
+              <li>점을 옮기면 무엇이 바뀌었는지 말해 줘요</li>
+            </ul>
+            <p class="try">그림을 직접 돌려 보세요.</p>
+          </div>
+          <div class="sp-win" aria-label="직접 돌려 볼 수 있는 3D 구면좌표 예시">
+            <div class="sp-head">
+              <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>3D</b>
+              <div class="sp-seg" role="group" aria-label="보는 방향">
+                <button type="button" data-view="3d" class="on">3D</button><button type="button" data-view="xy">xy</button><button type="button" data-view="rz">rz</button>
+              </div>
+            </div>
+            <div class="sp-stage">
+              <span class="sp-hint">↻ 끌어서 돌리기 · 아래 막대로 P 옮기기</span>
+              <svg class="sp-svg" viewBox="0 0 640 420" role="img" aria-label="원점에서 점 P까지의 벡터와 각 θ, φ, 반지름 ρ인 구"></svg>
+              <div class="sp-say"><div class="sp-bub" aria-live="polite">주황색이 <b class="c-t">θ</b>, +x축에서 xy평면으로 돈 각이에요.</div><div class="sp-inky" id="inkySpace" aria-hidden="true"></div></div>
+            </div>
+            <div class="sp-ctl">
+              <label class="c-r">ρ <output data-k="r">4.69</output><input type="range" data-k="r" min="1" max="5" step="0.01" value="4.69"></label>
+              <label class="c-t">θ <output data-k="t">33.7°</output><input type="range" data-k="t" min="0" max="360" step="0.1" value="33.7"></label>
+              <label class="c-p">φ <output data-k="p">50.2°</output><input type="range" data-k="p" min="1" max="179" step="0.1" value="50.2"></label>
+            </div>
+          </div>
+        </article>
+        <article class="card half note reveal">
           <div class="txt">
             <span class="tag">바로 묻기</span>
             <h3>모르는 곳을 두르면,<br>그 자리에서 물어보기</h3>
             <p>헷갈리는 식이나 그림을 동그라미로 두르기만 하면 돼요.</p>
           </div>
-          <div class="media"><video src="../assets/ask.mp4" poster="../assets/ask-poster.webp" muted loop playsinline preload="none"></video></div>
         </article>
-        <article class="card half reveal">
+        <article class="card half note reveal">
           <div class="txt">
             <span class="tag">함께 쓰면 좋아요 · 녹음</span>
             <h3>교수님 설명까지<br>잉키가 알고 있어요</h3>
             <p>수업을 녹음해 두면, 잉키가 교수님이 강조한 흐름을 따라 설명해요. 그 대목부터 다시 들을 수도 있어요.</p>
           </div>
-          <div class="media"><video src="../assets/listen.mp4" poster="../assets/listen-poster.webp" muted loop playsinline preload="none"></video></div>
         </article>
       </div>
     </div>
@@ -361,23 +419,20 @@ footer{padding:48px 20px 60px}
   }
   ['inkyStory', 'inkyFinal'].forEach(id => document.getElementById(id).innerHTML = inky());
 
-  // ---------- 첫 화면: 점토 잉키 하나 ----------
-  const DROP = 'M100 14 C90 46 40 96 42 140 C44 178 70 194 102 193 C138 192 160 172 158 136 C156 96 110 50 100 14Z';
-  document.getElementById('heroInky').innerHTML = `<svg viewBox="0 0 200 230"><defs>
-    <radialGradient id="cg" gradientUnits="userSpaceOnUse" cx="78" cy="70" r="150"><stop offset="0" stop-color="#C3AEFF"/><stop offset=".55" stop-color="#8C6BF7"/><stop offset="1" stop-color="#5636C9"/></radialGradient>
-    <filter id="cs" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
-    <filter id="ch" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-    <clipPath id="cc"><path d="${DROP}"/></clipPath></defs>
-    <ellipse cx="102" cy="214" rx="70" ry="12" fill="#8A6A4A" opacity=".3" filter="url(#cs)"/>
-    <g class="bob">
-      <path d="M58 150 C40 146 28 132 24 118" fill="none" stroke="#7A58EC" stroke-width="12" stroke-linecap="round"/>
-      <path d="M146 136 C160 120 168 104 172 86" fill="none" stroke="#7A58EC" stroke-width="12" stroke-linecap="round" id="armR"/>
-      <path d="${DROP}" fill="url(#cg)"/>
-      <g clip-path="url(#cc)"><path d="${DROP}" fill="none" stroke="#4A2DB8" stroke-width="28" opacity=".35" filter="url(#cs)" transform="translate(6 8)"/>
-        <ellipse cx="72" cy="78" rx="24" ry="15" fill="#fff" opacity=".55" filter="url(#ch)"/></g>
-      <g class="eyes"><ellipse cx="86" cy="118" rx="9" ry="14" fill="#16131C"/><ellipse cx="122" cy="116" rx="9" ry="14" fill="#16131C"/>
-        <ellipse cx="89" cy="112" rx="3" ry="3.6" fill="#fff"/><ellipse cx="125" cy="110" rx="3" ry="3.6" fill="#fff"/></g>
-      <rect x="166" y="66" width="9" height="26" rx="4" fill="#2A2733" transform="rotate(20 170 79)" id="pointer"/>
+  // ---------- 첫 화면: 앱과 같은 잉키(무지개 테두리) ----------
+  const BODY = 'M128 40 C118 70 70 120 72 168 C74 210 100 228 132 227 C168 226 190 204 188 166 C186 124 140 76 128 40z';
+  document.getElementById('heroInky').innerHTML = `<svg viewBox="30 20 210 260" xmlns="http://www.w3.org/2000/svg"><defs>
+    <linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4D85FF"/><stop offset=".35" stop-color="#9461FA"/><stop offset=".7" stop-color="#FA739E"/><stop offset="1" stop-color="#FFB35C"/></linearGradient>
+    <linearGradient id="hb" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#8C74F7"/><stop offset=".7" stop-color="#9A6CF0"/><stop offset="1" stop-color="#C77AD0"/></linearGradient></defs>
+    <ellipse cx="130" cy="262" rx="52" ry="7" fill="#8A6A4A" opacity=".18"/>
+    <g class="bob"><g stroke="#8A5CF6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="102" y1="226" x2="98" y2="252"/><line x1="156" y1="226" x2="160" y2="252"/>
+      <line x1="74" y1="170" x2="52" y2="188"/><line x1="186" y1="166" x2="208" y2="138"/>
+      <path d="${BODY}" fill="none" stroke="url(#hr)" stroke-width="13"/><path d="${BODY}" fill="url(#hb)" stroke="#fff" stroke-width="4"/>
+      <g class="eyes"><circle cx="112" cy="160" r="5.5" fill="#181B24" stroke="none"/><circle cx="148" cy="161" r="5.5" fill="#181B24" stroke="none"/></g>
+      <path d="M123 176 l7 5.5 l7 -5.5" fill="none" stroke="#181B24" stroke-width="4"/></g>
+      <path d="M113 106 q-10 14 -14 30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <rect x="203" y="104" width="8" height="34" rx="4" fill="#2A2733" transform="rotate(28 207 136)" id="pointer"/>
     </g></svg>`;
 
   // 잉키 손의 레이저가 제목의 '그려 가며'를 가리킴
@@ -394,6 +449,95 @@ footer{padding:48px 20px 60px}
   }
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => { aim(); hero.classList.add('ready'); }));
   addEventListener('resize', aim);
+
+  // ---------- 3D 카드: 앱의 3D 창처럼 돌려 보고 P를 옮겨 보기 ----------
+  (() => {
+    const box = document.getElementById('space'); if (!box) return;
+    document.getElementById('inkySpace').innerHTML = inky();
+    const svg = box.querySelector('.sp-svg'), bub = box.querySelector('.sp-bub');
+    const BLUE = '#2952db', TEAL = '#008582', AMBER = '#db5c0f', SLATE = '#8b93a7', AX = '#b9bcc6';
+    const st = {r: 4.69, t: 33.7, p: 50.2, az: -18, el: 22, view: '3d'};
+    const rad = d => d * Math.PI / 180, f = n => n.toFixed(1);
+    function draw() {
+      const sc = 42, cx = 300, cy = st.view === 'xy' ? 205 : 232;
+      const a = rad(st.az), e = rad(st.el);
+      const R = [-Math.sin(a), Math.cos(a), 0], U = [-Math.sin(e) * Math.cos(a), -Math.sin(e) * Math.sin(a), Math.cos(e)];
+      const pr = v => [cx + sc * (v[0] * R[0] + v[1] * R[1]), cy - sc * (v[0] * U[0] + v[1] * U[1] + v[2] * U[2])];
+      const d = pts => 'M' + pts.map(v => pr(v).map(n => n.toFixed(1)).join(',')).join('L');
+      const t = rad(st.t), ph = rad(st.p), rho = st.r;
+      const P = [rho * Math.sin(ph) * Math.cos(t), rho * Math.sin(ph) * Math.sin(t), rho * Math.cos(ph)];
+      let o = '<defs><marker id="spArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + BLUE + '"/></marker></defs>';
+      const seq = (n, fn) => Array.from({length: n + 1}, (_, i) => fn(i / n));
+      for (let k = 0; k < 6; k++) {
+        const m = k * Math.PI / 6;
+        o += `<path d="${d(seq(60, u => [rho * Math.sin(u * 2 * Math.PI) * Math.cos(m), rho * Math.sin(u * 2 * Math.PI) * Math.sin(m), rho * Math.cos(u * 2 * Math.PI)]))}" fill="none" stroke="#7C5CF4" stroke-opacity=".2" stroke-width="1.2"/>`;
+      }
+      for (const q of [-60, -30, 0, 30, 60]) {
+        const c = Math.cos(rad(q)), z = Math.sin(rad(q));
+        o += `<path d="${d(seq(48, u => [rho * c * Math.cos(u * 2 * Math.PI), rho * c * Math.sin(u * 2 * Math.PI), rho * z]))}" fill="none" stroke="#7C5CF4" stroke-opacity="${q ? .18 : .32}" stroke-width="1.2"/>`;
+      }
+      let g = '';
+      for (let i = -5; i <= 5; i++) g += d([[i, -5, 0], [i, 5, 0]]) + d([[-5, i, 0], [5, i, 0]]);
+      o += `<path d="${g}" stroke="${AX}" stroke-opacity=".45" stroke-width="1" fill="none"/>`;
+      for (const [v, n] of [[[5.8, 0, 0], 'x'], [[0, 5.8, 0], 'y'], [[0, 0, 5.4], 'z']]) {
+        const [x, y] = pr(v);
+        o += `<path d="${d([[0, 0, 0], v])}" stroke="${AX}" stroke-width="2"/><text x="${x + 5}" y="${y + 5}" font-size="20" fill="#5d6068">${n}</text>`;
+      }
+      const foot = [P[0], P[1], 0];
+      o += `<path d="${d([foot, P])}${d([[0, 0, 0], foot])}" stroke="${SLATE}" stroke-dasharray="5 5" stroke-width="1.8" fill="none"/>`;
+      const ta = Math.min(1.4, rho * Math.sin(ph) * .8 + .3);
+      if (st.view !== 'rz') o += `<path d="${d(seq(24, u => [ta * Math.cos(u * t), ta * Math.sin(u * t), 0]))}" fill="none" stroke="${AMBER}" stroke-width="3"/>`;
+      let [lx, ly] = pr([(ta + .45) * Math.cos(t / 2), (ta + .45) * Math.sin(t / 2), 0]);
+      if (st.view !== 'rz') o += `<text x="${lx - 6}" y="${ly + 8}" font-size="22" fill="${AMBER}">θ</text>`;
+      const ux = Math.cos(t), uy = Math.sin(t), pa = 1.5;
+      if (st.view !== 'xy') o += `<path d="${d(seq(24, u => [pa * Math.sin(u * ph) * ux, pa * Math.sin(u * ph) * uy, pa * Math.cos(u * ph)]))}" fill="none" stroke="${TEAL}" stroke-width="3"/>`;
+      [lx, ly] = pr([2 * Math.sin(ph / 2) * ux, 2 * Math.sin(ph / 2) * uy, 2 * Math.cos(ph / 2)]);
+      if (st.view !== 'xy') o += `<text x="${lx - 4}" y="${ly}" font-size="22" fill="${TEAL}">φ</text>`;
+      const [px, py] = pr(P), [mx, my] = pr(P.map(n => n / 2));
+      o += `<path d="${d([[0, 0, 0], P])}" stroke="${BLUE}" stroke-width="3.5" marker-end="url(#spArrow)"/>`;
+      o += `<text x="${mx + 8}" y="${my + 24}" font-size="21" fill="${BLUE}">ρ</text>`;
+      o += `<circle cx="${px}" cy="${py}" r="18" fill="${BLUE}" opacity=".12"/><circle cx="${px}" cy="${py}" r="9" fill="${BLUE}" stroke="#fff" stroke-width="3"/>`;
+      const xyz = P.map(n => (Math.abs(n) < .05 ? 0 : n).toFixed(1));
+      o += `<text class="p" x="${px + 16}" y="${py - 10}" font-size="16" fill="${BLUE}">P(${xyz.join(', ')})</text>`;
+      svg.innerHTML = o;
+    }
+    const say = {
+      r: () => `<b class="c-r">ρ</b>는 원점에서 P까지의 거리예요. 지금 ${st.r.toFixed(2)}라서 반지름 ${st.r.toFixed(2)}인 구 위에 있어요.`,
+      t: () => `주황색 <b class="c-t">θ</b>는 +x축에서 xy평면으로 돈 각이에요. 지금 ${f(st.t)}°예요.`,
+      p: () => `초록색 <b class="c-p">φ</b>는 +z축에서 내려온 각이에요. 작을수록 P가 위로 올라가요.`,
+      xy: () => `위에서 보면 <b class="c-t">θ</b>가 그대로 보여요. 그래서 <span class="nw">x = ρ sinφ cosθ</span>.`,
+      rz: () => `P를 지나게 옆에서 자르면 <b class="c-p">φ</b>가 보여요. 그래서 <span class="nw">z = ρ cosφ</span>.`,
+      '3d': () => `주황색이 <b class="c-t">θ</b>, +x축에서 xy평면으로 돈 각이에요.`,
+    };
+    const segs = [...box.querySelectorAll('.sp-seg button')];
+    function setView(v) {
+      st.view = v;
+      segs.forEach(b => b.classList.toggle('on', b.dataset.view === v));
+      if (v === 'xy') { st.az = -90; st.el = 89.9; }
+      else if (v === 'rz') { st.az = st.t - 90; st.el = 0; }
+      else { st.az = -18; st.el = 22; }
+      bub.innerHTML = say[v](); draw();
+    }
+    segs.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+    box.querySelectorAll('.sp-ctl input').forEach(inp => inp.addEventListener('input', () => {
+      const k = inp.dataset.k; st[k] = +inp.value;
+      box.querySelector(`output[data-k="${k}"]`).textContent = k === 'r' ? st.r.toFixed(2) : f(st[k]) + '°';
+      if (st.view === 'rz') st.az = st.t - 90;
+      bub.innerHTML = say[k](); draw();
+    }));
+    let drag = null;
+    svg.addEventListener('pointerdown', ev => { drag = {x: ev.clientX, y: ev.clientY, az: st.az, el: st.el}; svg.setPointerCapture(ev.pointerId); svg.classList.add('drag'); });
+    svg.addEventListener('pointermove', ev => {
+      if (!drag) return;
+      if (st.view !== '3d') { st.view = '3d'; segs.forEach(b => b.classList.toggle('on', b.dataset.view === '3d')); }
+      st.az = drag.az - (ev.clientX - drag.x) * .4;
+      st.el = Math.max(0, Math.min(89.9, drag.el + (ev.clientY - drag.y) * .3));
+      draw();
+    });
+    const end = () => { drag = null; svg.classList.remove('drag'); };
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+    draw();
+  })();
 
   // 위쪽 막대 바탕
   const nav = document.getElementById('nav');
