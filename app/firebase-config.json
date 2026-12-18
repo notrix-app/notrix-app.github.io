@@ -6,6 +6,7 @@
   "recaptchaEnterprise": true,
   "relayUrl": "https://api.notrixai.com",
   "signIn": [
-    "google"
+    "google",
+    "apple"
   ]
 }
