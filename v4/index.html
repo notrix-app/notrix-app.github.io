@@ -10,10 +10,12 @@
 <meta property="og:image" content="https://notrix-app.github.io/assets/og-v4.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FBF9F5">
+<meta name="theme-color" content="#dfe6f3">
 <link rel="icon" href="../assets/icon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" href="../assets/hero/nh-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="../assets/hero/hero.js?v=6ee8ab80">
 <style>
 :root{
   --ink:#141519; --sub:#5d6068; --line:rgba(20,21,25,.08);
@@ -27,47 +29,59 @@ a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
 
 /* ---------- 위쪽 막대 ---------- */
-.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:center;padding:14px 20px;transition:background .3s,box-shadow .3s}
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:center;padding:14px 64px;transition:background .3s,box-shadow .3s}
 .nav.solid{background:rgba(251,249,245,.8);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 1px 0 var(--line)}
-.nav-in{width:100%;max-width:1200px;display:flex;align-items:center;gap:28px}
+.nav-in{width:100%;max-width:1720px;display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;margin-right:auto}
 .brand img{height:30px;width:auto}
 .nav-links{display:flex;gap:26px;font-size:16px;font-weight:500}
 .nav-links a{opacity:.8}.nav-links a:hover{opacity:1}
+.nav-app{font-size:16px;font-weight:600;padding:8px 0}
 .pill-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;padding:13px 24px;border-radius:999px;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 18px rgba(20,21,25,.18)}
 .pill-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,21,25,.22)}
 .pill-btn svg{width:17px;height:17px;fill:currentColor}
 .ghost-btn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:16px;padding:13px 22px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,21,25,.12)}
 .ghost-btn:hover{box-shadow:inset 0 0 0 1px rgba(20,21,25,.3)}
 
-/* ---------- 첫 화면: 하늘과 모래 언덕 ---------- */
-.hero{position:relative;height:100svh;min-height:640px;max-height:1100px;margin:0 12px;border-radius:0 0 var(--radius) var(--radius);overflow:hidden;padding:0;
-  background:linear-gradient(180deg,#D9E4F2 0%,#E8E9EE 34%,#F6ECE2 58%,#F3E6D8 100%)}
-.hero .sun{position:absolute;left:50%;top:-18%;width:70vw;height:70vw;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,248,235,.95) 0%,rgba(255,240,222,.35) 40%,rgba(255,240,222,0) 70%);pointer-events:none}
-.dunes{position:absolute;inset:auto 0 0;width:100%;height:62%}
-.hero-copy{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:min(92vw,960px);text-align:center;z-index:5}
-.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:1.12;letter-spacing:-.045em;font-weight:770}
-.hero h1 .mark{position:relative;white-space:nowrap;z-index:0}
-.hero h1 .mark::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.1em;height:.09em;min-height:5px;background:var(--violet);border-radius:99px;transform:rotate(-1.2deg) scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.6,0,.3,1) .7s}
-.hero.ready h1 .mark::after{transform:rotate(-1.2deg) scaleX(1)}
-.hero .lede{margin-top:22px;font-size:clamp(19px,2.1vw,26px);font-weight:560;letter-spacing:-.02em;color:#26272d;line-height:1.55}
-.hero .cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.hero .cta .pill-btn,.hero .cta .ghost-btn{font-size:17px;padding:16px 28px}
-.hero .ghost-btn{background:rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.hero-inky{position:absolute;left:50%;bottom:1%;width:clamp(200px,24vw,340px);transform:translateX(-50%);z-index:4;will-change:transform}
-.hero-inky svg{width:100%;height:auto;overflow:visible}
-.hero-inky .bob{animation:bob 5s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
-.hero-inky .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
-@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-.beam{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
-.beam line{display:none;stroke:rgba(255,59,59,.55);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease .5s}
-.beam circle{fill:var(--laser);opacity:0;transition:opacity .3s 1s}
-.hero.ready .beam line{stroke-dashoffset:0}.hero.ready .beam circle{opacity:1}
-.beam .glow{fill:rgba(255,59,59,.25);transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(.7);opacity:.9}50%{transform:scale(1.5);opacity:.3}}
-.scroll-cue{position:absolute;right:28px;bottom:26px;z-index:5;width:36px;height:36px;display:grid;place-items:center;opacity:.6}
-.scroll-cue svg{width:22px;height:22px}
+/* ---------- 첫 화면: 강의자료 위로 솟아오르는 그래프(장면은 scripts/home-hero) ---------- */
+@font-face{font-family:NH;font-weight:600;font-display:swap;src:url(../assets/hero/nh-600.woff2) format("woff2")}
+@font-face{font-family:NH;font-weight:700;font-display:swap;src:url(../assets/hero/nh-700.woff2) format("woff2")}
+@font-face{font-family:IM;src:url(../assets/hero/im.woff2) format("woff2")}
+@font-face{font-family:IM;font-style:italic;src:url(../assets/hero/im-italic.woff2) format("woff2")}
+.hero{--go:#6b3fe0;position:relative;height:100svh;min-height:640px;max-height:1200px;overflow:hidden;padding:0;background:#dfe6f3;font-family:NH,"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.hero a:focus-visible,.hero button:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.hero-copy{position:absolute;z-index:4;left:max(64px,calc(50vw - 860px));top:50%;transform:translateY(-54%);width:500px}
+.hero h1{font-size:clamp(44px,4.9vw,80px);line-height:1.14;letter-spacing:-.045em;font-weight:700}
+.hero .lede{margin-top:24px;font-weight:600;font-size:20px;line-height:1.55;letter-spacing:-.015em;color:#3c4150}
+.hero .cta{display:flex;align-items:center;gap:28px;margin-top:38px}
+.hero .go{display:inline-flex;align-items:center;justify-content:center;height:66px;padding:0 40px;border-radius:33px;background:var(--go);color:#fff;font-weight:700;font-size:21px;letter-spacing:-.02em;transition:background .2s}
+.hero .go:hover{background:#5a30cb}
+.hero .app{font-weight:600;font-size:17px;border-bottom:1.5px solid currentColor;padding:8px 0 2px}
+#stage{position:absolute;inset:0;opacity:0;transition:opacity .5s}#stage.on{opacity:1}
+#stage canvas,#stage picture,#stage picture img{display:block;position:absolute;inset:0;width:100%;height:100%}
+#stage picture img{object-fit:cover;object-position:100% 50%}
+#heroInky,.lab{position:absolute;left:0;top:0;pointer-events:none}
+#heroInky svg{height:100%;display:block;overflow:visible}
+.lab{opacity:0;white-space:nowrap;font-weight:700;font-size:19px}
+.lab.m{font:italic 27px IM,serif;text-shadow:0 0 5px #fff,0 0 5px #fff,0 0 5px #fff}
+#labX{color:#d8322a}#labY{color:#0f7a3d}#labP{color:#fff;background:var(--go);padding:5px 13px 6px;border-radius:9px}
+.capbar{position:absolute;z-index:4;left:68.5%;bottom:48px;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:440px;height:62px;padding:0 12px 0 26px;border-radius:16px;background:var(--ink);color:#fff;font-weight:600;font-size:19px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+#capBar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#a98bff;transform:scaleX(0);transform-origin:0 50%}
+#capAgain{width:44px;height:44px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;display:grid;place-items:center;cursor:pointer}#capAgain[hidden]{display:none}
+#capAgain svg{width:20px}
+@media (max-width:1180px){.hero-copy{left:36px;width:390px}.nav{padding:14px 36px}}
+@media (max-width:1000px){
+  .hero{display:flex;flex-direction:column;min-height:520px;padding-top:66px}
+  .nav{padding:14px 20px}
+  .hero-copy{display:contents}
+  .hero h1{order:1;padding:12px 20px 0;font-size:clamp(34px,10.8vw,46px);line-height:1.16}
+  .hero .lede,.hero .cta .app{display:none}
+  #stage{position:relative;inset:auto;order:2;flex:1;min-height:0;width:100%}
+  .capbar{position:relative;order:3;left:auto;bottom:auto;transform:none;min-width:0;margin:0 16px;height:54px;padding:0 6px 0 18px;border-radius:14px;font-size:16px;flex:none}
+  .hero .cta{order:4;flex:none;margin:12px 16px 0;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .hero .go{width:100%;height:60px;font-size:20px}
+  .lab{font-size:14px}.lab.m{font-size:21px}#labP{padding:3px 9px 4px;border-radius:7px}
+}
 
 /* ---------- 구역 ---------- */
 section{padding:clamp(90px,11vw,140px) 20px}
@@ -182,9 +196,7 @@ footer{padding:48px 20px 60px}
   .final .cta{justify-content:center}
 }
 @media (max-width:560px){
-  .hero{margin:0 6px;min-height:600px}
-  .hero-copy{top:34%}
-  .nav{padding:10px 14px}
+  .nav{padding:10px 20px}
   .pill-btn{padding:11px 18px;font-size:15px}
   .devices{grid-template-columns:1fr}
   .story,.final{margin:0 6px}
@@ -193,7 +205,6 @@ footer{padding:48px 20px 60px}
   .final .inky-solo{width:120px;flex-basis:auto}
 }
 @media (prefers-reduced-motion:reduce){
-  .wave,.hero-inky .bob,.hero-inky .eyes{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -205,44 +216,29 @@ footer{padding:48px 20px 60px}
     <a class="brand" href="#top" aria-label="Notrix"><img src="../assets/notrix-logo.png" alt="Notrix"></a>
     <nav class="nav-links">
       <a href="#features">핵심 기능</a>
-      <a href="#download">받기</a>
-      <a href="../app/" data-goatcounter-click="web-nav">웹에서 써 보기</a>
       <a href="../privacy.html">개인정보</a>
     </nav>
-    <a class="pill-btn store" href="#" data-goatcounter-click="store-nav">앱 받기</a>
+    <a class="nav-app store" href="https://apps.apple.com/app/notrix/id6837851445" data-goatcounter-click="store-nav">앱 받기</a>
   </div>
 </header>
 
 <main id="top">
   <!-- 첫 화면 -->
   <section class="hero" id="hero" aria-label="Notrix 소개">
-    <div class="sun"></div>
-    <svg class="dunes" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5EADD"/><stop offset="1" stop-color="#EBDCCB"/></linearGradient>
-        <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8EFE4"/><stop offset="1" stop-color="#EEDFCD"/></linearGradient>
-        <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF4EB"/><stop offset="1" stop-color="#F1E3D2"/></linearGradient>
-        <linearGradient id="d4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCF6EE"/><stop offset="1" stop-color="#F3E7D8"/></linearGradient>
-        <filter id="soft" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
-      </defs>
-      <path d="M0 250 C180 190 330 210 470 250 C620 290 760 170 940 175 C1110 180 1250 240 1440 200 L1440 700 L0 700Z" fill="url(#d1)"/>
-      <path d="M0 330 C160 290 300 300 430 340 C560 380 700 330 820 300 C980 260 1120 330 1290 320 C1370 315 1410 300 1440 292 L1440 700 L0 700Z" fill="#E4D2BE" opacity=".55" filter="url(#soft)"/>
-      <path d="M0 330 C160 290 300 300 430 340 C560 380 700 330 820 300 C980 260 1120 330 1290 320 C1370 315 1410 300 1440 292 L1440 700 L0 700Z" fill="url(#d2)"/>
-      <path d="M0 470 C200 400 380 420 560 470 C700 510 820 440 980 430 C1140 420 1300 470 1440 450 L1440 700 L0 700Z" fill="#E2CFBA" opacity=".5" filter="url(#soft)"/>
-      <path d="M0 470 C200 400 380 420 560 470 C700 510 820 440 980 430 C1140 420 1300 470 1440 450 L1440 700 L0 700Z" fill="url(#d3)"/>
-      <path d="M0 590 C240 540 460 560 700 600 C940 640 1180 560 1440 580 L1440 700 L0 700Z" fill="url(#d4)"/>
-    </svg>
     <div class="hero-copy">
-      <h1>나만의 <span class="mark">과외 노트</span></h1>
-      <p class="lede">읽는 공부에서, 이해하는 공부로.</p>
+      <h1>그 식, 그려서<br>설명해 줄게요</h1>
+      <p class="lede">강의자료를 올리면 잉키가 그 위에 그려 가며 설명해요.</p>
       <div class="cta">
-        <a class="store-badge store" id="heroStore" data-goatcounter-click="store-hero" href="#" aria-label="App Store에서 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-1-2.4-3.8zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-        <a class="ghost-btn" href="../app/" data-goatcounter-click="web-hero">웹에서 먼저 써 보기</a>
+        <!-- "바로 해 보기"가 가는 곳: 바꿀 때는 이 href 하나만 -->
+        <a class="go" href="../app/" data-goatcounter-click="web-hero">바로 해 보기</a>
+        <a class="app store" id="heroStore" data-goatcounter-click="store-hero" href="https://apps.apple.com/app/notrix/id6837851445">앱 받기</a>
       </div>
     </div>
-    <svg class="beam" id="beam" aria-hidden="true"><line id="beamLine" pathLength="1"/><circle class="glow" id="beamGlow" r="13"/><circle id="beamDot" r="6"/></svg>
-    <div class="hero-inky" id="heroInky" aria-hidden="true"></div>
-    <a class="scroll-cue" href="#features" aria-label="아래로"><svg viewBox="0 0 24 24" fill="none" stroke="#141519" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+    <div id="stage" role="img" aria-label="강의자료의 식 z = 4 − x² − y² 이 언덕 모양 그래프로 솟아오르고, 잉키가 한 점에 접평면을 붙여 z = 4.5 − x − y 를 구하는 장면">
+      <div id="heroInky"></div><span class="lab m" id="labX">x</span><span class="lab m" id="labY">y</span><span class="lab" id="labP">접평면</span>
+      <template id="heroStill"><picture><source media="(max-width:1000px)" srcset="../assets/hero/still-m.webp"><img src="../assets/hero/still.webp" alt=""></picture></template>
+    </div>
+    <div class="capbar"><span id="capText">이 식, 어떻게 생겼을까?</span><button id="capAgain" type="button" aria-label="다시 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button><i id="capBar"></i></div>
   </section>
 
   <!-- 핵심 기능 -->
@@ -430,37 +426,6 @@ footer{padding:48px 20px 60px}
   }
   ['inkyStory', 'inkyFinal'].forEach(id => document.getElementById(id).innerHTML = inky());
 
-  // ---------- 첫 화면: 앱과 같은 잉키(무지개 테두리) ----------
-  const BODY = 'M128 40 C118 70 70 120 72 168 C74 210 100 228 132 227 C168 226 190 204 188 166 C186 124 140 76 128 40z';
-  document.getElementById('heroInky').innerHTML = `<svg viewBox="30 20 210 260" xmlns="http://www.w3.org/2000/svg"><defs>
-    <linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4D85FF"/><stop offset=".35" stop-color="#9461FA"/><stop offset=".7" stop-color="#FA739E"/><stop offset="1" stop-color="#FFB35C"/></linearGradient>
-    <linearGradient id="hb" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#8C74F7"/><stop offset=".7" stop-color="#9A6CF0"/><stop offset="1" stop-color="#C77AD0"/></linearGradient></defs>
-    <ellipse cx="130" cy="262" rx="52" ry="7" fill="#8A6A4A" opacity=".18"/>
-    <g class="bob"><g stroke="#8A5CF6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="102" y1="226" x2="98" y2="252"/><line x1="156" y1="226" x2="160" y2="252"/>
-      <line x1="74" y1="170" x2="52" y2="188"/><line x1="186" y1="166" x2="208" y2="138"/>
-      <path d="${BODY}" fill="none" stroke="url(#hr)" stroke-width="13"/><path d="${BODY}" fill="url(#hb)" stroke="#fff" stroke-width="4"/>
-      <g class="eyes"><circle cx="112" cy="160" r="5.5" fill="#181B24" stroke="none"/><circle cx="148" cy="161" r="5.5" fill="#181B24" stroke="none"/></g>
-      <path d="M123 176 l7 5.5 l7 -5.5" fill="none" stroke="#181B24" stroke-width="4"/></g>
-      <path d="M113 106 q-10 14 -14 30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
-      <rect x="203" y="104" width="8" height="34" rx="4" fill="#2A2733" transform="rotate(28 207 136)" id="pointer"/>
-    </g></svg>`;
-
-  // 잉키 손의 레이저가 제목의 '그려 가며'를 가리킴
-  const hero = document.getElementById('hero');
-  function aim() {
-    const h = hero.getBoundingClientRect();
-    const p = document.getElementById('pointer').getBoundingClientRect();
-    const m = hero.querySelector('.mark').getBoundingClientRect();
-    const x1 = p.left + p.width / 2 - h.left, y1 = p.top - h.top;
-    const x2 = m.right - h.left + 2, y2 = m.bottom - h.top + m.height * .06;
-    const L = document.getElementById('beamLine');
-    L.setAttribute('x1', x1); L.setAttribute('y1', y1); L.setAttribute('x2', x2); L.setAttribute('y2', y2);
-    ['beamDot', 'beamGlow'].forEach(id => { const c = document.getElementById(id); c.setAttribute('cx', x2); c.setAttribute('cy', y2); });
-  }
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => { aim(); hero.classList.add('ready'); }));
-  addEventListener('resize', aim);
-
   // ---------- 3D 카드: 앱의 3D 창처럼 돌려 보고 P를 옮겨 보기 ----------
   (() => {
     const box = document.getElementById('space'); if (!box) return;
@@ -564,5 +529,6 @@ footer{padding:48px 20px 60px}
 })();
 </script>
 <script data-goatcounter="https://notrix.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="module" src="../assets/hero/hero.js?v=6ee8ab80"></script>
 </body>
 </html>
