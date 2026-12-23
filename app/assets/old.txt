@@ -1,3 +1,9 @@
+1798041918 app/assets/classNote-CEhpomZv.js
 1798041360 app/assets/classNote-Dtm9A6XQ.js
 1798041360 app/assets/classroom-DYttWFHC.js
+1798041918 app/assets/classroom-rq4GgvIr.js
+1798041918 app/assets/client-CMH7kInF.js
 1798041360 app/assets/index-BQPANaV6.js
+1798041918 app/assets/index-Cx2E8QJy.css
+1798041918 app/assets/index-DZyHnVSN.js
+1798041918 app/assets/team-Tce04z9G.js
