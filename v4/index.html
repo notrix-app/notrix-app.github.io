@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// 언어: 주소의 ?lang= → 전에 고른 것 → 브라우저 언어 → 영어. 웹 앱(web/src/i18n.ts)과 같은 규칙, 같은 저장 자리(notrix.lang)라서 여기서 고르면 앱도 그 언어로 열린다.
+(() => {
+  const ids = ['ko', 'en', 'zh', 'fr', 'de'], ok = v => ids.includes(v) && v;
+  let saved = ''; try { saved = localStorage.getItem('notrix.lang'); } catch {}
+  const asked = ok(new URLSearchParams(location.search).get('lang'));
+  // 검색 로봇은 브라우저 언어가 영어라서, 그대로 두면 한국 검색 결과에 영어 제목이 뜬다 → 한국어로 읽힌다.
+  const first = /bot\b|crawler|spider|Yeti/i.test(navigator.userAgent) ? 'ko' : (navigator.languages?.[0] ?? navigator.language ?? 'en').toLowerCase();
+  const lang = asked || ok(saved) || ids.find(l => first.startsWith(l)) || 'en';
+  window.site = {lang, asked, tr: s => s};
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  // 옮기기 전의 한국어가 번쩍이지 않게, 글을 바꿀 때까지 가려 둔다.
+  if (lang !== 'ko') document.documentElement.classList.add('wait');
+})();
+</script>
 <title>Notrix — 나만의 과외 노트</title>
 <meta name="description" content="모르는 부분, 잉키가 내 강의자료 위에 직접 짚고 적고 그려 가며 이해될 때까지 설명해 줘요. iPad · iPhone · Mac.">
 <meta property="og:title" content="Notrix — 나만의 과외 노트">
@@ -15,7 +30,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" href="../assets/hero/nh-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="../assets/hero/hero.js?v=6ee8ab80">
+<link rel="modulepreload" href="../assets/hero/hero.js?v=1aa0bf03">
 <style>
 :root{
   --ink:#141519; --sub:#5d6068; --line:rgba(20,21,25,.08);
@@ -23,6 +38,7 @@
   --violet:#7C5CF4; --laser:#FF3B3B; --radius:40px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+.wait body{visibility:hidden}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -36,7 +52,18 @@ img,video{display:block;max-width:100%}
 .brand img{height:30px;width:auto}
 .nav-links{display:flex;gap:26px;font-size:16px;font-weight:500}
 .nav-links a{opacity:.8}.nav-links a:hover{opacity:1}
-.nav-app{font-size:16px;font-weight:600;padding:8px 0}
+.nav-end{display:flex;align-items:center;gap:6px;margin-right:-10px}
+.lang{position:relative}
+.lang>button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.lang>button:hover,.lang>button[aria-expanded=true]{background:rgba(20,21,25,.07)}
+.lang>button svg{width:24px;height:24px}
+.lang ul{position:absolute;right:0;top:50px;min-width:168px;padding:6px;list-style:none;background:#fff;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 18px 40px -14px rgba(30,30,60,.35)}
+.lang ul[hidden]{display:none}
+.lang li button{width:100%;height:44px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border:0;border-radius:10px;background:none;color:inherit;font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.lang li button:hover{background:var(--cream)}
+.lang li button[aria-current]{font-weight:700}
+.lang li button[aria-current]::after{content:"";width:12px;height:6px;border:solid currentColor;border-width:0 0 2.2px 2.2px;transform:translateY(-2px) rotate(-45deg)}
+.nav a:focus-visible,.nav button:focus-visible{outline:3px solid #6b3fe0;outline-offset:2px}
 .pill-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;padding:13px 24px;border-radius:999px;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 18px rgba(20,21,25,.18)}
 .pill-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,21,25,.22)}
 .pill-btn svg{width:17px;height:17px;fill:currentColor}
@@ -53,10 +80,10 @@ img,video{display:block;max-width:100%}
 .hero-copy{position:absolute;z-index:4;left:max(64px,calc(50vw - 860px));top:50%;transform:translateY(-54%);width:500px}
 .hero h1{font-size:clamp(44px,4.9vw,80px);line-height:1.14;letter-spacing:-.045em;font-weight:700}
 .hero .lede{margin-top:24px;font-weight:600;font-size:20px;line-height:1.55;letter-spacing:-.015em;color:#3c4150}
-.hero .cta{display:flex;align-items:center;gap:28px;margin-top:38px}
+.hero .cta{display:flex;align-items:center;gap:14px;margin-top:38px}
 .hero .go{display:inline-flex;align-items:center;justify-content:center;height:66px;padding:0 40px;border-radius:33px;background:var(--go);color:#fff;font-weight:700;font-size:21px;letter-spacing:-.02em;transition:background .2s}
 .hero .go:hover{background:#5a30cb}
-.hero .app{font-weight:600;font-size:17px;border-bottom:1.5px solid currentColor;padding:8px 0 2px}
+.hero .store-badge{height:66px;border-radius:16px}
 #stage{position:absolute;inset:0;opacity:0;transition:opacity .5s}#stage.on{opacity:1}
 #stage canvas,#stage picture,#stage picture img{display:block;position:absolute;inset:0;width:100%;height:100%}
 #stage picture img{object-fit:cover;object-position:100% 50%}
@@ -75,12 +102,24 @@ img,video{display:block;max-width:100%}
   .nav{padding:14px 20px}
   .hero-copy{display:contents}
   .hero h1{order:1;padding:12px 20px 0;font-size:clamp(34px,10.8vw,46px);line-height:1.16}
-  .hero .lede,.hero .cta .app{display:none}
+  .hero .lede,.hero .cta .store-badge{display:none}
   #stage{position:relative;inset:auto;order:2;flex:1;min-height:0;width:100%}
   .capbar{position:relative;order:3;left:auto;bottom:auto;transform:none;min-width:0;margin:0 16px;height:54px;padding:0 6px 0 18px;border-radius:14px;font-size:16px;flex:none}
   .hero .cta{order:4;flex:none;margin:12px 16px 0;padding-bottom:max(18px,env(safe-area-inset-bottom))}
   .hero .go{width:100%;height:60px;font-size:20px}
   .lab{font-size:14px}.lab.m{font-size:21px}#labP{padding:3px 9px 4px;border-radius:7px}
+}
+
+/* 한국어가 아닌 말은 더 길다 */
+html:not(:lang(ko)) body{word-break:normal;overflow-wrap:break-word}
+html:not(:lang(ko)) .hero h1{font-size:clamp(38px,3.9vw,64px);letter-spacing:-.035em}
+html:lang(zh) .hero h1{font-size:clamp(44px,4.9vw,80px);letter-spacing:0}
+html:lang(de) .hero h1{font-size:clamp(34px,3.6vw,60px)}
+html:not(:lang(ko)) .hero .lede{max-width:420px}
+@media (max-width:1000px){
+  html:not(:lang(ko)) .hero h1{font-size:clamp(30px,9.2vw,44px)}
+  html:lang(zh) .hero h1{font-size:clamp(34px,10.8vw,46px)}
+  html:not(:lang(ko)) .capbar{white-space:normal;font-size:15px;line-height:1.25}
 }
 
 /* ---------- 구역 ---------- */
@@ -150,6 +189,10 @@ h2{font-size:clamp(32px,4.4vw,56px);line-height:1.16;letter-spacing:-.04em;font-
 .store-badge span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
 .store-badge small{font-size:11.5px;font-weight:500;letter-spacing:.01em}
 .store-badge b{font-size:23px;font-weight:600;letter-spacing:-.02em}
+.store-badge.mini{height:40px;gap:7px;padding:0 13px 0 10px;border-radius:10px;box-shadow:none}
+.store-badge.mini:hover{transform:none;background:#2b2c31}
+.store-badge.mini svg{width:20px;height:20px;margin-top:-2px}
+.store-badge.mini b{font-size:16px;letter-spacing:-.01em}
 .store-badge.light{background:#fff;color:#000;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 /* 받기 */
 .devices{margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -218,7 +261,19 @@ footer{padding:48px 20px 60px}
       <a href="#features">핵심 기능</a>
       <a href="../privacy.html">개인정보</a>
     </nav>
-    <a class="nav-app store" href="https://apps.apple.com/app/notrix/id6837851445" data-goatcounter-click="store-nav">앱 받기</a>
+    <div class="nav-end">
+      <a class="store-badge mini store" href="https://apps.apple.com/app/notrix/id6837851445" data-goatcounter-click="store-nav" aria-label="App Store에서 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-1-2.4-3.8zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg><b>App Store</b></a>
+      <div class="lang" id="lang">
+        <button type="button" aria-label="언어" aria-expanded="false" aria-controls="langList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.4 3.2 3.4 14.8 0 18M12 3c-3.4 3.2-3.4 14.8 0 18"/></svg></button>
+        <ul id="langList" hidden>
+          <li><button type="button" data-lang="ko" lang="ko">한국어</button></li>
+          <li><button type="button" data-lang="en" lang="en">English</button></li>
+          <li><button type="button" data-lang="zh" lang="zh-Hans">简体中文</button></li>
+          <li><button type="button" data-lang="fr" lang="fr">Français</button></li>
+          <li><button type="button" data-lang="de" lang="de">Deutsch</button></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -231,7 +286,7 @@ footer{padding:48px 20px 60px}
       <div class="cta">
         <!-- "바로 해 보기"가 가는 곳: 바꿀 때는 이 href 하나만 -->
         <a class="go" href="../app/" data-goatcounter-click="web-hero">바로 해 보기</a>
-        <a class="app store" id="heroStore" data-goatcounter-click="store-hero" href="https://apps.apple.com/app/notrix/id6837851445">앱 받기</a>
+        <a class="store-badge store" id="heroStore" data-goatcounter-click="store-hero" href="https://apps.apple.com/app/notrix/id6837851445" aria-label="App Store에서 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-1-2.4-3.8zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
       </div>
     </div>
     <div id="stage" role="img" aria-label="강의자료의 식 z = 4 − x² − y² 이 언덕 모양 그래프로 솟아오르고, 잉키가 한 점에 접평면을 붙여 z = 4.5 − x − y 를 구하는 장면">
@@ -391,6 +446,96 @@ footer{padding:48px 20px 60px}
 </footer>
 
 <script>
+// 다른 언어의 글. 왼쪽은 이 페이지(와 scripts/home-hero/hero.js)의 한국어 그대로, 오른쪽은 [영어, 중국어 간체, 프랑스어, 독일어].
+// 한국어 문구를 고치면 왼쪽도 같이 고친다. 짝이 없으면 한국어로 나온다. 사업자 정보와 처리방침·약관 본문은 한국어만 있다.
+(() => {
+const T = {
+  "Notrix — 나만의 과외 노트": ["Notrix: your own AI tutor notebook", "Notrix：你的专属辅导笔记", "Notrix : votre cahier avec prof particulier", "Notrix: dein Nachhilfe-Notizbuch"],
+  "모르는 부분, 잉키가 내 강의자료 위에 직접 짚고 적고 그려 가며 이해될 때까지 설명해 줘요. iPad · iPhone · Mac.": ["Stuck? Inky points, writes and draws right on your lecture notes until it makes sense. iPad, iPhone, Mac.", "哪里不懂，Inky 就在你的讲义上边指边写边画，讲到你明白为止。支持 iPad、iPhone、Mac。", "Un point vous bloque ? Inky pointe, écrit et dessine sur votre cours jusqu’à ce que ce soit clair. iPad, iPhone, Mac.", "Etwas unklar? Inky zeigt, schreibt und zeichnet direkt auf deinem Skript, bis du es verstehst. iPad, iPhone, Mac."],
+  "핵심 기능": ["Features", "核心功能", "Fonctions", "Funktionen"],
+  "개인정보": ["Privacy", "隐私", "Confidentialité", "Datenschutz"],
+  "언어": ["Language", "语言", "Langue", "Sprache"],
+  "App Store에서 다운로드": ["Download on the App Store", "从 App Store 下载", "Télécharger dans l’App Store", "Laden im App Store"],
+  "Download on the": ["Download on the", "下载应用", "Télécharger dans l’", "Laden im"],
+  "Notrix 소개": ["About Notrix", "Notrix 介绍", "Présentation de Notrix", "Über Notrix"],
+  "그 식, 그려서<br>설명해 줄게요": ["That equation?<br>Let me draw it.", "那个公式，<br>我画给你看", "Cette équation ?<br>Je vous la dessine.", "Diese Gleichung?<br>Ich zeichne sie dir."],
+  "강의자료를 올리면 잉키가 그 위에 그려 가며 설명해요.": ["Upload your lecture notes and Inky explains by drawing right on them.", "上传讲义，Inky 就在上面边画边讲。", "Importez votre cours : Inky l’explique en dessinant dessus.", "Lade dein Skript hoch. Inky erklärt es und zeichnet direkt darauf."],
+  "바로 해 보기": ["Try it now", "马上试试", "Essayer", "Jetzt testen"],
+  "강의자료의 식 z = 4 − x² − y² 이 언덕 모양 그래프로 솟아오르고, 잉키가 한 점에 접평면을 붙여 z = 4.5 − x − y 를 구하는 장면": ["The equation z = 4 − x² − y² on a lecture sheet rises into a hill-shaped graph, and Inky places a tangent plane at one point to find z = 4.5 − x − y", "讲义上的公式 z = 4 − x² − y² 升起成山丘状的图像，Inky 在一点贴上切平面，求出 z = 4.5 − x − y", "L’équation z = 4 − x² − y² du cours s’élève en une colline, et Inky pose un plan tangent en un point pour trouver z = 4.5 − x − y", "Die Gleichung z = 4 − x² − y² wächst aus dem Skript zu einem Hügel, und Inky legt in einem Punkt die Tangentialebene an: z = 4.5 − x − y"],
+  "접평면": ["Tangent plane", "切平面", "Plan tangent", "Tangentialebene"],
+  "다시 보기": ["Play again", "再看一次", "Revoir", "Noch einmal"],
+  "미적분학 12편": ["Calculus, Lecture 12", "微积分 第12讲", "Analyse, cours 12", "Analysis, Vorlesung 12"],
+  "점 (0.5, 0.5)에서 접평면의 식은?": ["Tangent plane at (0.5, 0.5)?", "点 (0.5, 0.5) 处的切平面方程？", "Plan tangent en (0.5, 0.5) ?", "Tangentialebene in (0.5, 0.5)?"],
+  "이 식, 어떻게 생겼을까?": ["What does this equation look like?", "这个公式长什么样？", "À quoi ressemble cette équation ?", "Wie sieht diese Gleichung aus?"],
+  "점마다 높이를 세우면 언덕이 돼.": ["Give every point its height: a hill.", "每个点按高度立起来，就成了山丘。", "Une hauteur par point : une colline.", "Jeder Punkt bekommt seine Höhe: ein Hügel."],
+  "한 점에 종이를 딱 붙여 봐. 그게 접평면이야.": ["Lay a sheet on one point: the tangent plane.", "在一点贴上一张纸，那就是切平面。", "Une feuille posée sur un point : le plan tangent.", "Ein Blatt an einen Punkt: die Tangentialebene."],
+  "두 방향 기울기만 알면 식도 바로 나와.": ["Two slopes, and you have its equation.", "知道两个方向的斜率，方程就出来了。", "Deux pentes, et voilà son équation.", "Zwei Steigungen, und die Gleichung steht."],
+  "답만 주는 AI 말고,<br>이해시켜 주는 과외": ["Not just answers.<br>A tutor who makes it click.", "不只给答案，<br>而是把你教会", "Pas juste la réponse :<br>un prof qui fait comprendre", "Nicht nur Antworten:<br>Nachhilfe, die du verstehst"],
+  "내 강의자료를 펴 두고, 옆에서 선생님이 그려 가며 설명해 주듯이.": ["Like a tutor sitting next to you, drawing on your own lecture notes.", "就像老师坐在旁边，在你的讲义上边画边讲。", "Comme un prof à côté de vous, qui dessine sur votre propre cours.", "Als säße jemand neben dir und zeichnete auf deinem eigenen Skript."],
+  "핵심 · 잉키의 설명": ["Inky explains", "Inky 讲解", "Inky explique", "Inky erklärt"],
+  "내 강의자료 위에<br>그려 가며 설명해요": ["Explained by drawing<br>on your own notes", "在你的讲义上<br>边画边讲", "Des explications dessinées<br>sur votre cours", "Erklärt und gezeichnet,<br>direkt auf deinem Skript"],
+  "답만 알려 주지 않아요. 짚고, 적고, 그려 가며 왜 그런지 이해시켜요.": ["More than the answer: Inky points, writes and draws to show you why.", "不只告诉你答案，还会边指边写边画，让你明白为什么。", "Plus qu’une réponse : Inky pointe, écrit et dessine pour montrer pourquoi.", "Mehr als die Antwort: Inky zeigt, schreibt und zeichnet, damit du das Warum verstehst."],
+  "레이저로 짚으며 말로 설명": ["Talks you through it with a laser pointer", "用激光笔边指边讲", "Explique à voix haute, pointeur laser à l’appui", "Erklärt laut und zeigt mit dem Laserpointer"],
+  "자료 위에 직접 필기·그림·그래프": ["Writes, sketches and graphs right on the page", "直接在讲义上写字、画图、作图像", "Écrit, dessine et trace des courbes sur la page", "Schreibt, skizziert und zeichnet Graphen auf die Seite"],
+  "설명 중에 멈추고 바로 질문": ["Pause any time and ask", "讲解中随时暂停提问", "Mettez en pause et posez votre question", "Jederzeit anhalten und nachfragen"],
+  "평면으로 안 보이면,<br>3D로 돌려 봐요": ["Hard to see flat?<br>Turn it in 3D", "平面上看不懂？<br>用 3D 转着看", "Difficile à voir à plat ?<br>Tournez-le en 3D", "Flach schwer zu sehen?<br>Dreh es in 3D"],
+  "구면좌표, 벡터, 구처럼 머릿속으로 그리기 힘든 건 잉키가 3D로 띄워서 설명해요.": ["Spherical coordinates, vectors, spheres: when it’s hard to picture, Inky shows it in 3D.", "球坐标、向量、球面这些难以想象的内容，Inky 用 3D 展示给你。", "Coordonnées sphériques, vecteurs, sphères : quand c’est dur à imaginer, Inky le montre en 3D.", "Kugelkoordinaten, Vektoren, Kugeln: Was schwer vorstellbar ist, zeigt Inky in 3D."],
+  "손가락으로 돌려 보고, 점 P를 직접 옮겨요": ["Turn it with your finger and move point P", "用手指旋转，亲自移动点 P", "Tournez-le du doigt et déplacez le point P", "Mit dem Finger drehen und Punkt P verschieben"],
+  "θ, φ를 말할 때 그 각이 바로 그려져요": ["θ and φ are drawn as Inky mentions them", "讲到 θ、φ 时，对应的角立刻画出来", "θ et φ se dessinent quand Inky en parle", "θ und φ erscheinen, sobald Inky sie nennt"],
+  "점을 옮기면 무엇이 바뀌었는지 말해 줘요": ["Move the point and Inky tells you what changed", "移动点后，Inky 会告诉你什么变了", "Déplacez le point, Inky dit ce qui change", "Verschiebe den Punkt, und Inky sagt, was sich ändert"],
+  "그림을 직접 돌려 보세요.": ["Try turning the figure.", "试着转动这个图。", "Essayez de tourner la figure.", "Dreh die Figur selbst."],
+  "직접 돌려 볼 수 있는 3D 구면좌표 예시": ["3D spherical coordinates you can turn", "可旋转的 3D 球坐标示例", "Coordonnées sphériques en 3D à faire tourner", "Drehbare Kugelkoordinaten in 3D"],
+  "보는 방향": ["View", "视角", "Vue", "Ansicht"],
+  "↻ 끌어서 돌리기 · 아래 막대로 P 옮기기": ["↻ Drag to turn, use the sliders to move P", "↻ 拖动旋转，用下方滑块移动 P", "↻ Glissez pour tourner, curseurs pour P", "↻ Ziehen zum Drehen, Regler für P"],
+  "원점에서 점 P까지의 벡터와 각 θ, φ, 반지름 ρ인 구": ["Vector from the origin to P with angles θ and φ on a sphere of radius ρ", "从原点到点 P 的向量、角 θ 和 φ，以及半径为 ρ 的球", "Vecteur de l’origine à P, angles θ et φ, sphère de rayon ρ", "Vektor vom Ursprung zu P mit den Winkeln θ und φ auf einer Kugel mit Radius ρ"],
+  "주황색이 <b class=\"c-t\">θ</b>, +x축에서 xy평면으로 돈 각이에요.": ["Orange is <b class=\"c-t\">θ</b>, the angle from the +x axis in the xy-plane.", "橙色是 <b class=\"c-t\">θ</b>，在 xy 平面上从 +x 轴转过的角。", "En orange, <b class=\"c-t\">θ</b> : l’angle depuis l’axe +x dans le plan xy.", "Orange ist <b class=\"c-t\">θ</b>, der Winkel ab der +x-Achse in der xy-Ebene."],
+  "<b class=\"c-r\">ρ</b>는 원점에서 P까지의 거리예요. 지금 {r}라서 반지름 {r}인 구 위에 있어요.": ["<b class=\"c-r\">ρ</b> is the distance from the origin to P. It’s {r}, so P sits on a sphere of radius {r}.", "<b class=\"c-r\">ρ</b> 是原点到 P 的距离。现在是 {r}，所以 P 在半径为 {r} 的球面上。", "<b class=\"c-r\">ρ</b> est la distance de l’origine à P. Ici {r} : P est sur une sphère de rayon {r}.", "<b class=\"c-r\">ρ</b> ist der Abstand vom Ursprung zu P. Jetzt {r}, also liegt P auf einer Kugel mit Radius {r}."],
+  "주황색 <b class=\"c-t\">θ</b>는 +x축에서 xy평면으로 돈 각이에요. 지금 {t}°예요.": ["Orange <b class=\"c-t\">θ</b> is the angle from the +x axis in the xy-plane. Now {t}°.", "橙色的 <b class=\"c-t\">θ</b> 是在 xy 平面上从 +x 轴转过的角，现在是 {t}°。", "En orange, <b class=\"c-t\">θ</b> est l’angle depuis l’axe +x dans le plan xy. Ici {t}°.", "Orange: <b class=\"c-t\">θ</b> ist der Winkel ab der +x-Achse in der xy-Ebene. Jetzt {t}°."],
+  "초록색 <b class=\"c-p\">φ</b>는 +z축에서 내려온 각이에요. 작을수록 P가 위로 올라가요.": ["Green <b class=\"c-p\">φ</b> is the angle down from the +z axis. The smaller it is, the higher P goes.", "绿色的 <b class=\"c-p\">φ</b> 是从 +z 轴往下的角，越小 P 越靠上。", "En vert, <b class=\"c-p\">φ</b> est l’angle depuis l’axe +z. Plus il est petit, plus P monte.", "Grün: <b class=\"c-p\">φ</b> ist der Winkel ab der +z-Achse. Je kleiner, desto höher liegt P."],
+  "위에서 보면 <b class=\"c-t\">θ</b>가 그대로 보여요. 그래서 <span class=\"nw\">x = ρ sinφ cosθ</span>.": ["From above you see <b class=\"c-t\">θ</b> as it is. So <span class=\"nw\">x = ρ sinφ cosθ</span>.", "从上往下看，<b class=\"c-t\">θ</b> 一目了然。所以 <span class=\"nw\">x = ρ sinφ cosθ</span>。", "Vu d’en haut, <b class=\"c-t\">θ</b> apparaît tel quel. Donc <span class=\"nw\">x = ρ sinφ cosθ</span>.", "Von oben siehst du <b class=\"c-t\">θ</b> direkt. Also <span class=\"nw\">x = ρ sinφ cosθ</span>."],
+  "P를 지나게 옆에서 자르면 <b class=\"c-p\">φ</b>가 보여요. 그래서 <span class=\"nw\">z = ρ cosφ</span>.": ["Slice through P from the side and you see <b class=\"c-p\">φ</b>. So <span class=\"nw\">z = ρ cosφ</span>.", "过 P 从侧面切开，就能看到 <b class=\"c-p\">φ</b>。所以 <span class=\"nw\">z = ρ cosφ</span>。", "Coupez par P, vu de côté : on voit <b class=\"c-p\">φ</b>. Donc <span class=\"nw\">z = ρ cosφ</span>.", "Schneide seitlich durch P, dann siehst du <b class=\"c-p\">φ</b>. Also <span class=\"nw\">z = ρ cosφ</span>."],
+  "바로 묻기": ["Ask on the spot", "随手提问", "Demander sur place", "Direkt fragen"],
+  "모르는 곳을 두르면,<br>그 자리에서 물어보기": ["Circle what’s unclear<br>and ask right there", "圈出不懂的地方，<br>当场就问", "Entourez ce qui bloque,<br>demandez aussitôt", "Unklares einkreisen,<br>sofort fragen"],
+  "헷갈리는 식이나 그림을 동그라미로 두르기만 하면 돼요.": ["Just draw a circle around the confusing equation or figure.", "把弄不清的公式或图圈起来就行。", "Il suffit d’entourer la formule ou la figure.", "Kreise einfach die Formel oder Abbildung ein."],
+  "함께 쓰면 좋아요 · 녹음": ["Recording", "录音", "Enregistrement", "Aufnahme"],
+  "교수님 설명까지<br>잉키가 알고 있어요": ["Inky knows what<br>your professor said", "教授讲过的，<br>Inky 也知道", "Inky sait aussi<br>ce qu’a dit votre prof", "Inky weiß auch,<br>was dein Prof gesagt hat"],
+  "수업을 녹음해 두면, 잉키가 교수님이 강조한 흐름을 따라 설명해요. 그 대목부터 다시 들을 수도 있어요.": ["Record the lecture and Inky follows what your professor stressed. You can replay from that moment, too.", "录下课堂，Inky 会顺着教授强调的思路讲解，还能从那一段重新听。", "Enregistrez le cours : Inky suit ce que votre prof a souligné, et vous pouvez réécouter à partir de ce passage.", "Nimm die Vorlesung auf: Inky folgt dem, was dein Prof betont hat. Du kannst ab dieser Stelle auch noch einmal hören."],
+  "“혼자 공부하다 막힐 때, 옆에서 그려 가며 설명해 줄 사람이 있었으면 해서 직접 만들었어요.”": ["“When I got stuck studying alone, I wished someone would sit next to me and draw it out. So I built it.”", "“一个人学习卡住时，我总希望旁边有人边画边讲给我听，于是自己做了出来。”", "« Bloqué en étudiant seul, j’aurais voulu quelqu’un à côté de moi pour me l’expliquer en dessinant. Alors je l’ai créé. »", "„Wenn ich allein beim Lernen festhing, wünschte ich mir jemanden, der es mir aufzeichnet. Also habe ich es selbst gebaut.“"],
+  "— 공대생이 만든 Notrix": ["Notrix, made by an engineering student", "Notrix，由一名工科生打造", "Notrix, créé par un élève ingénieur", "Notrix, von einem Ingenieurstudenten gebaut"],
+  "무료로 시작하기": ["Start for free", "免费开始", "Commencer gratuitement", "Kostenlos starten"],
+  "iPad, iPhone, Mac.<br>어디서든 같은 노트": ["iPad, iPhone, Mac.<br>The same notes everywhere", "iPad、iPhone、Mac，<br>到哪都是同一本笔记", "iPad, iPhone, Mac.<br>Les mêmes notes partout", "iPad, iPhone, Mac.<br>Überall dieselben Notizen"],
+  "iCloud로 기기끼리 필기와 자료가 이어져요.": ["iCloud keeps your notes and files in sync.", "通过 iCloud，笔记和资料在设备间同步。", "iCloud synchronise vos notes et vos documents.", "iCloud hält Notizen und Unterlagen synchron."],
+  "이 기기": ["This device", "本设备", "Cet appareil", "Dieses Gerät"],
+  "Apple Pencil로 필기하며 공부하기 가장 좋아요": ["Best for studying and writing with Apple Pencil", "最适合用 Apple Pencil 边写边学", "L’idéal pour étudier et écrire à l’Apple Pencil", "Ideal zum Lernen und Schreiben mit dem Apple Pencil"],
+  "App Store에서 받기 →": ["Get it on the App Store →", "前往 App Store →", "Voir dans l’App Store →", "Im App Store laden →"],
+  "이동 중에 녹음하고, 정리한 내용 다시 보기": ["Record on the go and review your notes", "随时录音，回看整理好的内容", "Enregistrez et révisez en déplacement", "Unterwegs aufnehmen und Notizen wiederholen"],
+  "큰 화면에서 자료와 녹음 정리를 나란히": ["Slides and lecture summary side by side", "大屏上讲义与录音整理并排看", "Le cours et le résumé audio côte à côte", "Skript und Aufnahme-Notizen nebeneinander"],
+  "Mac App Store에서 받기 →": ["Get it on the Mac App Store →", "前往 Mac App Store →", "Voir dans le Mac App Store →", "Im Mac App Store laden →"],
+  "웹": ["Web", "网页版", "Web", "Web"],
+  "설치 없이 브라우저에서 잉키에게 물어보기": ["Ask Inky in your browser, nothing to install", "无需安装，在浏览器里问 Inky", "Interrogez Inky dans le navigateur, sans rien installer", "Frag Inky im Browser, ohne Installation"],
+  "웹에서 열기 →": ["Open on the web →", "打开网页版 →", "Ouvrir sur le web →", "Im Web öffnen →"],
+  "Mac은 Apple 실리콘(M1 이후) Mac에서 받을 수 있어요. Mac App Store에서 <code>Notrix</code>를 찾아 <b>iPhone 및 iPad 앱</b> 탭에서 받으세요.": ["Needs a Mac with Apple silicon (M1 or later). Search for <code>Notrix</code> in the Mac App Store and open the <b>iPhone &amp; iPad Apps</b> tab.", "需要搭载 Apple 芯片（M1 或更新）的 Mac。在 Mac App Store 搜索 <code>Notrix</code>，然后打开 <b>iPhone 与 iPad App</b> 标签页。", "Nécessite un Mac avec puce Apple (M1 ou plus récent). Cherchez <code>Notrix</code> dans le Mac App Store, onglet <b>Apps iPhone et iPad</b>.", "Benötigt einen Mac mit Apple Chip (M1 oder neuer). Suche im Mac App Store nach <code>Notrix</code> und öffne den Tab <b>iPhone- und iPad-Apps</b>."],
+  "막힌 부분,<br>잉키한테 물어볼까요?": ["Stuck on something?<br>Ask Inky.", "卡住了？<br>问问 Inky 吧", "Un point vous bloque ?<br>Demandez à Inky.", "Du hängst fest?<br>Frag Inky."],
+  "웹에서 먼저 써 보기": ["Try it on the web", "先用网页版试试", "Essayer sur le web", "Im Web ausprobieren"],
+  "개인정보처리방침": ["Privacy (Korean)", "隐私政策（韩语）", "Confidentialité (en coréen)", "Datenschutz (Koreanisch)"],
+  "이용 약관": ["Terms (Korean)", "使用条款（韩语）", "Conditions (en coréen)", "Nutzungsbedingungen (Koreanisch)"],
+  "환불 정책": ["Refunds (Korean)", "退款政策（韩语）", "Remboursements (en coréen)", "Erstattungen (Koreanisch)"],
+  "문의": ["Contact", "联系我们", "Contact", "Kontakt"]
+};
+const at = ['en', 'zh', 'fr', 'de'].indexOf(site.lang);
+site.tr = s => T[s]?.[at] ?? s;
+if (at < 0) return;
+try {
+  document.title = site.tr(document.title);
+  const about = document.querySelector('meta[name=description]'); about.content = site.tr(about.content);
+  document.querySelectorAll('body *:not(script,svg *)').forEach(el => {
+    const label = el.getAttribute('aria-label'); if (label) el.setAttribute('aria-label', site.tr(label));
+    const was = el.innerHTML.trim(), now = site.tr(was); if (now !== was) el.innerHTML = now;
+  });
+} finally { document.documentElement.classList.remove('wait'); }
+})();
+</script>
+<script>
 (() => {
   const STORE = 'https://apps.apple.com/app/notrix/id6837851445';
   const MAC_STORE = 'macappstore://apps.apple.com/app/id6837851445';
@@ -477,14 +622,16 @@ footer{padding:48px 20px 60px}
       o += `<text class="p" x="${px + 16}" y="${py - 10}" font-size="16" fill="${BLUE}">P(${xyz.join(', ')})</text>`;
       svg.innerHTML = o;
     }
+    // {r}·{t}에는 지금 값이 들어간다.
     const say = {
-      r: () => `<b class="c-r">ρ</b>는 원점에서 P까지의 거리예요. 지금 ${st.r.toFixed(2)}라서 반지름 ${st.r.toFixed(2)}인 구 위에 있어요.`,
-      t: () => `주황색 <b class="c-t">θ</b>는 +x축에서 xy평면으로 돈 각이에요. 지금 ${f(st.t)}°예요.`,
-      p: () => `초록색 <b class="c-p">φ</b>는 +z축에서 내려온 각이에요. 작을수록 P가 위로 올라가요.`,
-      xy: () => `위에서 보면 <b class="c-t">θ</b>가 그대로 보여요. 그래서 <span class="nw">x = ρ sinφ cosθ</span>.`,
-      rz: () => `P를 지나게 옆에서 자르면 <b class="c-p">φ</b>가 보여요. 그래서 <span class="nw">z = ρ cosφ</span>.`,
-      '3d': () => `주황색이 <b class="c-t">θ</b>, +x축에서 xy평면으로 돈 각이에요.`,
+      r: '<b class="c-r">ρ</b>는 원점에서 P까지의 거리예요. 지금 {r}라서 반지름 {r}인 구 위에 있어요.',
+      t: '주황색 <b class="c-t">θ</b>는 +x축에서 xy평면으로 돈 각이에요. 지금 {t}°예요.',
+      p: '초록색 <b class="c-p">φ</b>는 +z축에서 내려온 각이에요. 작을수록 P가 위로 올라가요.',
+      xy: '위에서 보면 <b class="c-t">θ</b>가 그대로 보여요. 그래서 <span class="nw">x = ρ sinφ cosθ</span>.',
+      rz: 'P를 지나게 옆에서 자르면 <b class="c-p">φ</b>가 보여요. 그래서 <span class="nw">z = ρ cosφ</span>.',
+      '3d': '주황색이 <b class="c-t">θ</b>, +x축에서 xy평면으로 돈 각이에요.',
     };
+    const tell = k => { bub.innerHTML = site.tr(say[k]).replaceAll('{r}', st.r.toFixed(2)).replaceAll('{t}', f(st.t)); };
     const segs = [...box.querySelectorAll('.sp-seg button')];
     function setView(v) {
       st.view = v;
@@ -492,14 +639,14 @@ footer{padding:48px 20px 60px}
       if (v === 'xy') { st.az = -90; st.el = 89.9; }
       else if (v === 'rz') { st.az = st.t - 90; st.el = 0; }
       else { st.az = -18; st.el = 22; }
-      bub.innerHTML = say[v](); draw();
+      tell(v); draw();
     }
     segs.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
     box.querySelectorAll('.sp-ctl input').forEach(inp => inp.addEventListener('input', () => {
       const k = inp.dataset.k; st[k] = +inp.value;
       box.querySelector(`output[data-k="${k}"]`).textContent = k === 'r' ? st.r.toFixed(2) : f(st[k]) + '°';
       if (st.view === 'rz') st.az = st.t - 90;
-      bub.innerHTML = say[k](); draw();
+      tell(k); draw();
     }));
     let drag = null;
     svg.addEventListener('pointerdown', ev => { drag = {x: ev.clientX, y: ev.clientY, az: st.az, el: st.el}; svg.setPointerCapture(ev.pointerId); svg.classList.add('drag'); });
@@ -513,6 +660,27 @@ footer{padding:48px 20px 60px}
     const end = () => { drag = null; svg.classList.remove('drag'); };
     svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
     draw();
+  })();
+
+  // ---------- 지구본: 언어 고르기 ----------
+  (() => {
+    const box = document.getElementById('lang'), btn = box.querySelector('button'), list = document.getElementById('langList');
+    const show = on => { list.hidden = !on; btn.setAttribute('aria-expanded', on); };
+    btn.addEventListener('click', () => show(list.hidden));
+    document.addEventListener('click', e => { if (!box.contains(e.target)) show(false); });
+    box.addEventListener('keydown', e => { if (e.key === 'Escape') { show(false); btn.focus(); } });
+    box.addEventListener('focusout', e => { if (e.relatedTarget && !box.contains(e.relatedTarget)) show(false); });
+    list.querySelectorAll('button').forEach(b => {
+      if (b.dataset.lang === site.lang) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', () => {
+        if (b.dataset.lang === site.lang) return show(false);
+        const to = new URL(location.href); to.searchParams.delete('lang'); to.hash = '';
+        try { localStorage.setItem('notrix.lang', b.dataset.lang); } catch { to.searchParams.set('lang', b.dataset.lang); } // 저장이 막힌 브라우저는 주소로
+        to.href === location.href ? location.reload() : location.replace(to);
+      });
+    });
+    // ?lang= 으로 온 사람은 웹 앱도 그 언어로 연다.
+    if (site.asked) document.querySelectorAll('a[href="../app/"]').forEach(a => { a.href = '../app/?lang=' + site.lang; });
   })();
 
   // 위쪽 막대 바탕
@@ -529,6 +697,6 @@ footer{padding:48px 20px 60px}
 })();
 </script>
 <script data-goatcounter="https://notrix.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script type="module" src="../assets/hero/hero.js?v=6ee8ab80"></script>
+<script type="module" src="../assets/hero/hero.js?v=1aa0bf03"></script>
 </body>
 </html>
