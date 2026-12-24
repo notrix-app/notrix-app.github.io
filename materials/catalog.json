@@ -52,6 +52,19 @@
     {"id": "engmath-10", "title": "공업수학 10편 - 푸리에 변환", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-10.pdf", "preview": "materials/previews/engmath-10.jpg", "video": "", "folder": "engineering-math"},
     {"id": "engmath-11", "title": "공업수학 11편 - 편미분방정식", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-11.pdf", "preview": "materials/previews/engmath-11.jpg", "video": "", "folder": "engineering-math"},
     {"id": "engmath-12", "title": "공업수학 12편 - 복소함수와 유수 정리", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-12.pdf", "preview": "materials/previews/engmath-12.jpg", "video": "", "folder": "engineering-math"},
+    {"id": "prob-01", "title": "확률과 통계 1편 - 확률의 기초", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-01.pdf", "preview": "materials/previews/prob-01.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-02", "title": "확률과 통계 2편 - 조건부확률과 베이즈 정리", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-02.pdf", "preview": "materials/previews/prob-02.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-03", "title": "확률과 통계 3편 - 이산확률변수", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-03.pdf", "preview": "materials/previews/prob-03.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-04", "title": "확률과 통계 4편 - 여러 가지 이산분포", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-04.pdf", "preview": "materials/previews/prob-04.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-05", "title": "확률과 통계 5편 - 연속확률변수", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-05.pdf", "preview": "materials/previews/prob-05.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-06", "title": "확률과 통계 6편 - 정규분포", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-06.pdf", "preview": "materials/previews/prob-06.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-07", "title": "확률과 통계 7편 - 결합분포와 상관", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-07.pdf", "preview": "materials/previews/prob-07.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-08", "title": "확률과 통계 8편 - 확률변수의 함수와 적률생성함수", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-08.pdf", "preview": "materials/previews/prob-08.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-09", "title": "확률과 통계 9편 - 표본분포와 중심극한정리", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-09.pdf", "preview": "materials/previews/prob-09.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-10", "title": "확률과 통계 10편 - 추정과 신뢰구간", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-10.pdf", "preview": "materials/previews/prob-10.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-11", "title": "확률과 통계 11편 - 가설검정", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-11.pdf", "preview": "materials/previews/prob-11.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-12", "title": "확률과 통계 12편 - 두 집단 비교와 카이제곱 검정", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-12.pdf", "preview": "materials/previews/prob-12.jpg", "video": "", "folder": "probability"},
+    {"id": "prob-13", "title": "확률과 통계 13편 - 단순선형회귀", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-13.pdf", "preview": "materials/previews/prob-13.jpg", "video": "", "folder": "probability"},
     {"id": "physics-01", "title": "일반물리학1 1편 - 운동의 기술", "subject": "일반물리학1", "pages": 11, "pdf": "materials/files/physics-01.pdf", "preview": "materials/previews/physics-01.jpg", "video": "", "folder": "physics"}
   ]
 }
