@@ -5,7 +5,8 @@
     {"id": "linear-algebra", "name": "선형대수학"},
     {"id": "engineering-math", "name": "공업수학"},
     {"id": "probability", "name": "확률과 통계"},
-    {"id": "physics", "name": "일반물리학"},
+    {"id": "physics", "name": "일반물리학1"},
+    {"id": "physics-2", "name": "일반물리학2"},
     {"id": "circuits", "name": "회로이론"}
   ],
   "materials": [
@@ -51,6 +52,6 @@
     {"id": "engmath-10", "title": "공업수학 10편 - 푸리에 변환", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-10.pdf", "preview": "materials/previews/engmath-10.jpg", "video": "", "folder": "engineering-math"},
     {"id": "engmath-11", "title": "공업수학 11편 - 편미분방정식", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-11.pdf", "preview": "materials/previews/engmath-11.jpg", "video": "", "folder": "engineering-math"},
     {"id": "engmath-12", "title": "공업수학 12편 - 복소함수와 유수 정리", "subject": "공업수학", "pages": 10, "pdf": "materials/files/engmath-12.pdf", "preview": "materials/previews/engmath-12.jpg", "video": "", "folder": "engineering-math"},
-    {"id": "physics-01", "title": "일반물리학 1편 - 운동의 기술", "subject": "일반물리학", "pages": 11, "pdf": "materials/files/physics-01.pdf", "preview": "materials/previews/physics-01.jpg", "video": "", "folder": "physics"}
+    {"id": "physics-01", "title": "일반물리학1 1편 - 운동의 기술", "subject": "일반물리학1", "pages": 11, "pdf": "materials/files/physics-01.pdf", "preview": "materials/previews/physics-01.jpg", "video": "", "folder": "physics"}
   ]
 }
