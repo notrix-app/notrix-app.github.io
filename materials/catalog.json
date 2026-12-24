@@ -65,6 +65,19 @@
     {"id": "prob-11", "title": "확률과 통계 11편 - 가설검정", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-11.pdf", "preview": "materials/previews/prob-11.jpg", "video": "", "folder": "probability"},
     {"id": "prob-12", "title": "확률과 통계 12편 - 두 집단 비교와 카이제곱 검정", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-12.pdf", "preview": "materials/previews/prob-12.jpg", "video": "", "folder": "probability"},
     {"id": "prob-13", "title": "확률과 통계 13편 - 단순선형회귀", "subject": "확률과 통계", "pages": 10, "pdf": "materials/files/prob-13.pdf", "preview": "materials/previews/prob-13.jpg", "video": "", "folder": "probability"},
-    {"id": "physics-01", "title": "일반물리학1 1편 - 운동의 기술", "subject": "일반물리학1", "pages": 11, "pdf": "materials/files/physics-01.pdf", "preview": "materials/previews/physics-01.jpg", "video": "", "folder": "physics"}
+    {"id": "physics-01", "title": "일반물리학1 1편 - 운동의 기술", "subject": "일반물리학1", "pages": 11, "pdf": "materials/files/physics-01.pdf", "preview": "materials/previews/physics-01.jpg", "video": "", "folder": "physics"},
+    {"id": "physics-02", "title": "일반물리학1 2편 - 뉴턴의 운동 법칙", "subject": "일반물리학1", "pages": 12, "pdf": "materials/files/physics-02.pdf", "preview": "materials/previews/physics-02.jpg", "video": "", "folder": "physics"},
+    {"id": "physics-03", "title": "일반물리학1 3편 - 일과 에너지", "subject": "일반물리학1", "pages": 11, "pdf": "materials/files/physics-03.pdf", "preview": "materials/previews/physics-03.jpg", "video": "", "folder": "physics"},
+    {"id": "physics-04", "title": "일반물리학1 4편 - 운동량과 충돌", "subject": "일반물리학1", "pages": 11, "pdf": "materials/files/physics-04.pdf", "preview": "materials/previews/physics-04.jpg", "video": "", "folder": "physics"},
+    {"id": "physics-05", "title": "일반물리학1 5편 - 회전운동", "subject": "일반물리학1", "pages": 11, "pdf": "materials/files/physics-05.pdf", "preview": "materials/previews/physics-05.jpg", "video": "", "folder": "physics"},
+    {"id": "physics-06", "title": "일반물리학1 6편 - 중력과 단진동", "subject": "일반물리학1", "pages": 12, "pdf": "materials/files/physics-06.pdf", "preview": "materials/previews/physics-06.jpg", "video": "", "folder": "physics"},
+    {"id": "physics-07", "title": "일반물리학1 7편 - 파동과 소리", "subject": "일반물리학1", "pages": 11, "pdf": "materials/files/physics-07.pdf", "preview": "materials/previews/physics-07.jpg", "video": "", "folder": "physics"},
+    {"id": "physics-08", "title": "일반물리학1 8편 - 열역학", "subject": "일반물리학1", "pages": 11, "pdf": "materials/files/physics-08.pdf", "preview": "materials/previews/physics-08.jpg", "video": "", "folder": "physics"},
+    {"id": "physics2-01", "title": "일반물리학2 1편 - 전기장과 가우스 법칙", "subject": "일반물리학2", "pages": 11, "pdf": "materials/files/physics2-01.pdf", "preview": "materials/previews/physics2-01.jpg", "video": "", "folder": "physics-2"},
+    {"id": "physics2-02", "title": "일반물리학2 2편 - 전위와 축전기", "subject": "일반물리학2", "pages": 11, "pdf": "materials/files/physics2-02.pdf", "preview": "materials/previews/physics2-02.jpg", "video": "", "folder": "physics-2"},
+    {"id": "physics2-03", "title": "일반물리학2 3편 - 전류와 직류회로", "subject": "일반물리학2", "pages": 11, "pdf": "materials/files/physics2-03.pdf", "preview": "materials/previews/physics2-03.jpg", "video": "", "folder": "physics-2"},
+    {"id": "physics2-04", "title": "일반물리학2 4편 - 자기장", "subject": "일반물리학2", "pages": 11, "pdf": "materials/files/physics2-04.pdf", "preview": "materials/previews/physics2-04.jpg", "video": "", "folder": "physics-2"},
+    {"id": "physics2-05", "title": "일반물리학2 5편 - 전자기 유도와 교류", "subject": "일반물리학2", "pages": 11, "pdf": "materials/files/physics2-05.pdf", "preview": "materials/previews/physics2-05.jpg", "video": "", "folder": "physics-2"},
+    {"id": "physics2-06", "title": "일반물리학2 6편 - 빛과 현대물리", "subject": "일반물리학2", "pages": 12, "pdf": "materials/files/physics2-06.pdf", "preview": "materials/previews/physics2-06.jpg", "video": "", "folder": "physics-2"}
   ]
 }
