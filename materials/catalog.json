@@ -78,6 +78,20 @@
     {"id": "physics2-03", "title": "일반물리학2 3편 - 전류와 직류회로", "subject": "일반물리학2", "pages": 11, "pdf": "materials/files/physics2-03.pdf", "preview": "materials/previews/physics2-03.jpg", "video": "", "folder": "physics-2"},
     {"id": "physics2-04", "title": "일반물리학2 4편 - 자기장", "subject": "일반물리학2", "pages": 11, "pdf": "materials/files/physics2-04.pdf", "preview": "materials/previews/physics2-04.jpg", "video": "", "folder": "physics-2"},
     {"id": "physics2-05", "title": "일반물리학2 5편 - 전자기 유도와 교류", "subject": "일반물리학2", "pages": 11, "pdf": "materials/files/physics2-05.pdf", "preview": "materials/previews/physics2-05.jpg", "video": "", "folder": "physics-2"},
-    {"id": "physics2-06", "title": "일반물리학2 6편 - 빛과 현대물리", "subject": "일반물리학2", "pages": 12, "pdf": "materials/files/physics2-06.pdf", "preview": "materials/previews/physics2-06.jpg", "video": "", "folder": "physics-2"}
+    {"id": "physics2-06", "title": "일반물리학2 6편 - 빛과 현대물리", "subject": "일반물리학2", "pages": 12, "pdf": "materials/files/physics2-06.pdf", "preview": "materials/previews/physics2-06.jpg", "video": "", "folder": "physics-2"},
+    {"id": "circuits-01", "title": "회로이론 1편 - 전류·전압과 기본 법칙", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-01.pdf", "preview": "materials/previews/circuits-01.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-02", "title": "회로이론 2편 - 저항 회로 간단히 하기", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-02.pdf", "preview": "materials/previews/circuits-02.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-03", "title": "회로이론 3편 - 마디 해석과 메시 해석", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-03.pdf", "preview": "materials/previews/circuits-03.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-04", "title": "회로이론 4편 - 회로 정리", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-04.pdf", "preview": "materials/previews/circuits-04.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-05", "title": "회로이론 5편 - 연산 증폭기", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-05.pdf", "preview": "materials/previews/circuits-05.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-06", "title": "회로이론 6편 - 커패시터와 인덕터", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-06.pdf", "preview": "materials/previews/circuits-06.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-07", "title": "회로이론 7편 - 1차 회로 (RC · RL)", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-07.pdf", "preview": "materials/previews/circuits-07.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-08", "title": "회로이론 8편 - 2차 회로 (RLC)", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-08.pdf", "preview": "materials/previews/circuits-08.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-09", "title": "회로이론 9편 - 정현파와 페이저", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-09.pdf", "preview": "materials/previews/circuits-09.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-10", "title": "회로이론 10편 - 교류 전력", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-10.pdf", "preview": "materials/previews/circuits-10.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-11", "title": "회로이론 11편 - 3상 회로", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-11.pdf", "preview": "materials/previews/circuits-11.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-12", "title": "회로이론 12편 - 상호 인덕턴스와 변압기", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-12.pdf", "preview": "materials/previews/circuits-12.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-13", "title": "회로이론 13편 - 주파수 응답과 필터", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-13.pdf", "preview": "materials/previews/circuits-13.jpg", "video": "", "folder": "circuits"},
+    {"id": "circuits-14", "title": "회로이론 14편 - 라플라스 변환으로 회로 풀기", "subject": "회로이론", "pages": 11, "pdf": "materials/files/circuits-14.pdf", "preview": "materials/previews/circuits-14.jpg", "video": "", "folder": "circuits"}
   ]
 }
