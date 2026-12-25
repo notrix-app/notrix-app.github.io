@@ -1,7 +1,7 @@
-@font-face{font-family:PT;font-weight:500;src:url(q-500.woff2?v=00d6a913)}
-@font-face{font-family:PT;font-weight:600;src:url(q-600.woff2?v=2d5bf0f9)}
-@font-face{font-family:PT;font-weight:700;src:url(q-700.woff2?v=a7b6606d)}
-@font-face{font-family:IM;src:url(q-im.woff2?v=7d474d5b)}
+@font-face{font-family:PT;font-weight:500;src:url(q-500.woff2?v=9460b3ae)}
+@font-face{font-family:PT;font-weight:600;src:url(q-600.woff2?v=d04c5a17)}
+@font-face{font-family:PT;font-weight:700;src:url(q-700.woff2?v=43bf1335)}
+@font-face{font-family:IM;src:url(q-im.woff2?v=0e666d09)}
 @font-face{font-family:IM;font-style:italic;src:url(q-im-italic.woff2?v=91074ddf)}
 :root{color-scheme:light;--ink:#17181c;--bg:#dfe6f3;--violet:#6b3fe0}
 *{box-sizing:border-box;margin:0;min-width:0}
