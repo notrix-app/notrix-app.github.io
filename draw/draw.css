@@ -31,8 +31,8 @@ header,h1,#panel{position:relative;z-index:2}dialog:focus{outline:0}
 sup{font-size:.62em;line-height:0;vertical-align:.55em}
 /* 처음에는 식이 큰 단추로 다 보이고, 그리기 시작하면 한 줄로 줄어든다 */
 [data-s=ready] #list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0}
-[data-s=ready] #list button{height:56px;border-radius:18px;background:#fff;color:var(--ink);padding:0 6px;font-size:clamp(17px,5vw,20px)}[data-s=ready] #list button:is(:first-child,:last-child){grid-column:1/3}[data-s=ready] #list button:first-child{font-size:24px}
-[data-s=ready] #list button:nth-child(4){font-size:clamp(15px,4.2vw,18px)}
+[data-s=ready] #list button{height:56px;border-radius:18px;background:#fff;color:var(--ink);padding:0 6px;font-size:clamp(16px,5vw,20px)}[data-s=ready] #list button:first-child{grid-column:1/3}[data-s=ready] #list button:first-child{font-size:24px}
+[data-s=ready] #list button:nth-child(4){font-size:clamp(13px,4.2vw,18px)}[data-s=ready] #list button:nth-child(6){font-size:clamp(13px,4.1vw,18px)}
 [data-s=ready] :is(#cap,#after,#own),[data-s=draw] :is(#go,#after,#own,#note,#url),[data-s=done] :is(#go,#cap),body:not(.friend) #go,.friend[data-s=ready] #list{display:none}
 /* 웹앱 안(Playground): 메뉴와 제목은 웹앱이 보여 주므로 로고를 빼고 제목을 줄인다 */
 .app{--bg:#f6f6f7}.app header{display:none}.app main{min-height:460px}.app h1{font-size:28px;padding:8px 18px 0}
