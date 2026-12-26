@@ -11,6 +11,7 @@
 1798264971 app/assets/book-D7WLcOew.js
 1798280540 app/assets/book-DkTOA_sm.js
 1798263848 app/assets/book-UbhDiEZM.js
+1798291347 app/assets/book-XP2ecIHk.js
 1798262976 app/assets/book-myk1ZboQ.js
 1798042269 app/assets/classNote--T-bAXlv.js
 1798282673 app/assets/classNote--krsJ5iA.js
@@ -48,6 +49,7 @@
 1798256142 app/assets/classNote-Crt_FKv4.js
 1798044913 app/assets/classNote-Cv9JeB7-.js
 1798158740 app/assets/classNote-CvFplBXb.js
+1798291347 app/assets/classNote-CvLL6RvK.js
 1798262976 app/assets/classNote-D0Bycldv.js
 1798264517 app/assets/classNote-DACH97hP.js
 1798063603 app/assets/classNote-DClDYX3K.js
@@ -72,6 +74,7 @@
 1798215541 app/assets/classNote-zv9UU9Ts.js
 1798158740 app/assets/classroom-4QZLi1w_.js
 1798283559 app/assets/classroom-4o2CSURt.js
+1798291347 app/assets/classroom-B-GJnM8c.js
 1798159918 app/assets/classroom-B1iUalwS.js
 1798287133 app/assets/classroom-B6jm9hY9.js
 1798043498 app/assets/classroom-BBPDXbjz.js
@@ -177,6 +180,7 @@
 1798264288 app/assets/index-Bn0QNMLD.css
 1798282673 app/assets/index-BnG357Kr.js
 1798280540 app/assets/index-BztJTaZM.css
+1798291347 app/assets/index-C2Rt-DWW.js
 1798114420 app/assets/index-C33ytzkU.js
 1798264971 app/assets/index-CGJStGGt.js
 1798158936 app/assets/index-CKBRjhF1.js
