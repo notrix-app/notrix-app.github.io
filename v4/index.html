@@ -19,7 +19,7 @@
 })();
 </script>
 <title>Notrix — 나만의 과외 노트</title>
-<meta name="description" content="모르는 부분, 잉키가 내 강의자료 위에 직접 짚고 적고 그려 가며 이해될 때까지 설명해 줘요. iPad · iPhone · Mac.">
+<meta name="description" content="대충 쓴 글씨와 수식은 깔끔한 글꼴로, 모르는 부분은 잉키가 내 강의자료 위에 그려 가며 설명해 줘요. iPad · iPhone · Mac.">
 <meta property="og:title" content="Notrix">
 <meta property="og:description" content="나만의 AI 과외 노트">
 <meta property="og:image" content="https://notrixai.com/app/share-inky.png">
@@ -104,7 +104,8 @@ img,video{display:block;max-width:100%}
   .nav{padding:14px 20px}
   .hero-copy{display:contents}
   .hero h1{order:1;padding:12px 20px 0;font-size:clamp(34px,10.8vw,46px);line-height:1.16}
-  .hero .lede,.hero .cta .store-badge{display:none}
+  .hero .cta .store-badge{display:none}
+  .hero .lede{order:1;margin:0;padding:8px 20px 0;font-size:16px;line-height:1.4}
   #stage{position:relative;inset:auto;order:2;flex:1;min-height:0;width:100%}
   .capbar{position:relative;order:3;left:auto;bottom:auto;transform:none;min-width:0;margin:0 16px;height:54px;padding:0 6px 0 18px;border-radius:14px;font-size:16px;flex:none}
   .hero .cta{order:4;flex:none;margin:12px 16px 0;padding-bottom:max(18px,env(safe-area-inset-bottom))}
@@ -175,6 +176,18 @@ h2{font-size:clamp(32px,4.4vw,56px);line-height:1.16;letter-spacing:-.04em;font-
 .sp-ctl input{flex:0 0 100%;width:100%;margin:0}
 .c-r input{accent-color:#2952db}.c-t input{accent-color:#db5c0f}.c-p input{accent-color:#008582}
 .c-r{color:#2952db}.c-t{color:#db5c0f}.c-p{color:#008582}
+
+/* 글꼴로 바꾸기 카드: 대충 쓴 식이 써지고, 쓴 자리에서 반듯해진다 */
+.card.tidy{grid-template-columns:1fr 1.35fr}
+.tidy .sp-stage{background:#fff}
+.tidy .ink .rule{stroke:#e6e8f0;stroke-width:2;stroke-dasharray:none;stroke-dashoffset:0}
+.tidy svg.ink{display:block;width:100%;height:auto}
+.tidy .ink path{fill:none;stroke:#20242e;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.tidy .ink text{font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;font-size:62px;fill:#20242e;opacity:0;transition:opacity .45s}
+.tidy .ink g{transition:opacity .35s}
+.tidy .ink .done g{opacity:0}
+.tidy .ink .done text{opacity:1;transition-delay:.2s}
+@media (max-width:960px){.card.tidy{grid-template-columns:1fr}.card.tidy .sp-win{margin-top:0}}
 @media (max-width:960px){.card.space{grid-template-columns:1fr}.card.space .sp-win{margin-top:0}}
 @media (max-width:560px){.sp-say{max-width:72%}.sp-bub{font-size:13px}.sp-ctl{gap:10px;padding:10px 12px 14px}.sp-ctl label{font-size:13px}}
 /* 이야기 */
@@ -284,7 +297,7 @@ footer{padding:48px 20px 60px}
   <section class="hero" id="hero" aria-label="Notrix 소개">
     <div class="hero-copy">
       <h1>그 식, 그려서<br>설명해 줄게요</h1>
-      <p class="lede">강의자료를 올리면 잉키가 그 위에 그려 가며 설명해요.</p>
+      <p class="lede">대충 쓴 필기는 깔끔하게, 어려운 식은 그려서 설명해요.</p>
       <div class="cta">
         <!-- "바로 해 보기"가 가는 곳: 바꿀 때는 이 href 하나만 -->
         <a class="go" href="../app/" data-goatcounter-click="web-hero">바로 해 보기</a>
@@ -303,13 +316,34 @@ footer{padding:48px 20px 60px}
     <div class="wrap">
       <div class="center reveal">
         <span class="eyebrow">핵심 기능</span>
-        <h2>답만 주는 AI 말고,<br>이해시켜 주는 과외</h2>
-        <p class="lead">내 강의자료를 펴 두고, 옆에서 선생님이 그려 가며 설명해 주듯이.</p>
+        <h2>대충 쓰면 깔끔하게,<br>막히면 그려서 설명</h2>
+        <p class="lead">필기도 설명도, 내 강의자료 위에서 바로.</p>
       </div>
       <div class="core">
+        <article class="card big tidy reveal" id="tidy">
+          <div class="txt">
+            <span class="tag">필기를 글꼴로</span>
+            <h3>대충 써도,<br>깔끔한 글꼴로</h3>
+            <p>급하게 쓴 글씨와 수식을 쓴 자리에서 반듯하게 바꿔 줘요.</p>
+            <ul>
+              <li>적분, 첨자, 그리스 문자가 든 수식도</li>
+              <li>iPad는 켜 두면 바로, 웹은 올가미로</li>
+              <li>못 읽은 글씨는 지우지 않고 그대로</li>
+            </ul>
+          </div>
+          <div class="sp-win">
+            <div class="sp-head">
+              <b>바뀌는 모습 예시</b>
+              <div class="sp-seg" role="group" aria-label="필기 보기">
+                <button type="button" data-tidy="0" class="on">손글씨</button><button type="button" data-tidy="1">글꼴</button>
+              </div>
+            </div>
+            <div class="sp-stage"><svg class="ink" viewBox="0 -22 830 540" role="img" aria-label="손으로 대충 쓴 수식 세 줄이 같은 자리에서 깔끔한 글꼴로 바뀌는 예시"></svg></div>
+          </div>
+        </article>
         <article class="card big reveal">
           <div class="txt">
-            <span class="tag">핵심 · 잉키의 설명</span>
+            <span class="tag">잉키의 설명</span>
             <h3>내 강의자료 위에<br>그려 가며 설명해요</h3>
             <p>답만 알려 주지 않아요. 짚고, 적고, 그려 가며 왜 그런지 이해시켜요.</p>
             <ul>
@@ -454,7 +488,7 @@ footer{padding:48px 20px 60px}
 (() => {
 const T = {
   "Notrix — 나만의 과외 노트": ["Notrix: your own AI tutor notebook", "Notrix：你的专属辅导笔记", "Notrix : votre cahier avec prof particulier", "Notrix: dein Nachhilfe-Notizbuch"],
-  "모르는 부분, 잉키가 내 강의자료 위에 직접 짚고 적고 그려 가며 이해될 때까지 설명해 줘요. iPad · iPhone · Mac.": ["Stuck? Inky points, writes and draws right on your lecture notes until it makes sense. iPad, iPhone, Mac.", "哪里不懂，Inky 就在你的讲义上边指边写边画，讲到你明白为止。支持 iPad、iPhone、Mac。", "Un point vous bloque ? Inky pointe, écrit et dessine sur votre cours jusqu’à ce que ce soit clair. iPad, iPhone, Mac.", "Etwas unklar? Inky zeigt, schreibt und zeichnet direkt auf deinem Skript, bis du es verstehst. iPad, iPhone, Mac."],
+  "대충 쓴 글씨와 수식은 깔끔한 글꼴로, 모르는 부분은 잉키가 내 강의자료 위에 그려 가며 설명해 줘요. iPad · iPhone · Mac.": ["Turn messy handwriting and equations into clean type, and let Inky explain the hard parts by drawing on your lecture notes. iPad, iPhone, Mac.", "潦草的字和公式变成整齐的字体，不懂的地方由 Inky 在你的讲义上边画边讲。支持 iPad、iPhone、Mac。", "Votre écriture et vos équations passent au propre, et Inky explique les points difficiles en dessinant sur votre cours. iPad, iPhone, Mac.", "Aus Handschrift und Formeln wird saubere Schrift, und Inky erklärt Schwieriges mit Zeichnungen auf deinem Skript. iPad, iPhone, Mac."],
   "핵심 기능": ["Features", "核心功能", "Fonctions", "Funktionen"],
   "개인정보": ["Privacy", "隐私", "Confidentialité", "Datenschutz"],
   "언어": ["Language", "语言", "Langue", "Sprache"],
@@ -462,7 +496,7 @@ const T = {
   "Download on the": ["Download on the", "下载应用", "Télécharger dans l’", "Laden im"],
   "Notrix 소개": ["About Notrix", "Notrix 介绍", "Présentation de Notrix", "Über Notrix"],
   "그 식, 그려서<br>설명해 줄게요": ["That equation?<br>Let me draw it.", "那个公式，<br>我画给你看", "Cette équation ?<br>Je vous la dessine.", "Diese Gleichung?<br>Ich zeichne sie dir."],
-  "강의자료를 올리면 잉키가 그 위에 그려 가며 설명해요.": ["Upload your lecture notes and Inky explains by drawing right on them.", "上传讲义，Inky 就在上面边画边讲。", "Importez votre cours : Inky l’explique en dessinant dessus.", "Lade dein Skript hoch. Inky erklärt es und zeichnet direkt darauf."],
+  "대충 쓴 필기는 깔끔하게, 어려운 식은 그려서 설명해요.": ["Messy notes made neat. Hard equations drawn out.", "潦草笔记变整齐，难懂的公式画给你看。", "Notes brouillonnes remises au net, équations difficiles dessinées.", "Aus Gekritzel wird Klartext, schwere Formeln werden gezeichnet."],
   "바로 해 보기": ["Try it now", "马上试试", "Essayer", "Jetzt testen"],
   "강의자료의 식 z = 4 − x² − y² 이 언덕 모양 그래프로 솟아오르고, 잉키가 한 점에 접평면을 붙여 z = 4.5 − x − y 를 구하는 장면": ["The equation z = 4 − x² − y² on a lecture sheet rises into a hill-shaped graph, and Inky places a tangent plane at one point to find z = 4.5 − x − y", "讲义上的公式 z = 4 − x² − y² 升起成山丘状的图像，Inky 在一点贴上切平面，求出 z = 4.5 − x − y", "L’équation z = 4 − x² − y² du cours s’élève en une colline, et Inky pose un plan tangent en un point pour trouver z = 4.5 − x − y", "Die Gleichung z = 4 − x² − y² wächst aus dem Skript zu einem Hügel, und Inky legt in einem Punkt die Tangentialebene an: z = 4.5 − x − y"],
   "접평면": ["Tangent plane", "切平面", "Plan tangent", "Tangentialebene"],
@@ -473,9 +507,20 @@ const T = {
   "점마다 높이를 세우면 언덕이 돼.": ["Give every point its height: a hill.", "每个点按高度立起来，就成了山丘。", "Une hauteur par point : une colline.", "Jeder Punkt bekommt seine Höhe: ein Hügel."],
   "한 점에 종이를 딱 붙여 봐. 그게 접평면이야.": ["Lay a sheet on one point: the tangent plane.", "在一点贴上一张纸，那就是切平面。", "Une feuille posée sur un point : le plan tangent.", "Ein Blatt an einen Punkt: die Tangentialebene."],
   "두 방향 기울기만 알면 식도 바로 나와.": ["Two slopes, and you have its equation.", "知道两个方向的斜率，方程就出来了。", "Deux pentes, et voilà son équation.", "Zwei Steigungen, und die Gleichung steht."],
-  "답만 주는 AI 말고,<br>이해시켜 주는 과외": ["Not just answers.<br>A tutor who makes it click.", "不只给答案，<br>而是把你教会", "Pas juste la réponse :<br>un prof qui fait comprendre", "Nicht nur Antworten:<br>Nachhilfe, die du verstehst"],
-  "내 강의자료를 펴 두고, 옆에서 선생님이 그려 가며 설명해 주듯이.": ["Like a tutor sitting next to you, drawing on your own lecture notes.", "就像老师坐在旁边，在你的讲义上边画边讲。", "Comme un prof à côté de vous, qui dessine sur votre propre cours.", "Als säße jemand neben dir und zeichnete auf deinem eigenen Skript."],
-  "핵심 · 잉키의 설명": ["Inky explains", "Inky 讲解", "Inky explique", "Inky erklärt"],
+  "대충 쓰면 깔끔하게,<br>막히면 그려서 설명": ["Scribble it, get it neat.<br>Get stuck, see it drawn.", "随手写，变整齐；<br>卡住了，画给你看", "Écrivez vite, c’est net.<br>Bloqué ? On vous le dessine.", "Schnell notiert, sauber gesetzt.<br>Unklar? Wird gezeichnet."],
+  "필기도 설명도, 내 강의자료 위에서 바로.": ["Notes and explanations, right on your own lecture material.", "笔记和讲解，都在你自己的讲义上。", "Notes et explications, directement sur votre cours.", "Notizen und Erklärungen, direkt auf deinem Skript."],
+  "필기를 글꼴로": ["Handwriting to type", "手写变字体", "Écriture en police", "Handschrift zu Schrift"],
+  "대충 써도,<br>깔끔한 글꼴로": ["Scribble it.<br>Get clean type.", "随手写，<br>变成整齐字体", "Écrivez vite,<br>obtenez du net", "Schnell gekritzelt,<br>sauber gesetzt"],
+  "급하게 쓴 글씨와 수식을 쓴 자리에서 반듯하게 바꿔 줘요.": ["Rushed handwriting and equations turn neat, right where you wrote them.", "匆忙写下的字和公式，在原处变得工整。", "Écriture et équations griffonnées passent au propre, là où vous les avez écrites.", "Eilig Geschriebenes und Formeln werden sauber, genau dort, wo sie stehen."],
+  "적분, 첨자, 그리스 문자가 든 수식도": ["Equations too: integrals, exponents, Greek letters", "公式也行：积分、上下标、希腊字母", "Les équations aussi : intégrales, exposants, lettres grecques", "Auch Formeln: Integrale, Exponenten, griechische Buchstaben"],
+  "iPad는 켜 두면 바로, 웹은 올가미로": ["As you write on iPad (turn it on), by lasso on the web", "iPad 开启后边写边变，网页版用套索选中", "Au fil de l’écriture sur iPad (à activer), au lasso sur le web", "Auf dem iPad beim Schreiben (einschaltbar), im Web per Lasso"],
+  "못 읽은 글씨는 지우지 않고 그대로": ["What it can’t read stays as you wrote it", "认不出的字会原样保留", "Ce qui n’est pas lisible reste tel quel", "Unlesbares bleibt, wie du es geschrieben hast"],
+  "바뀌는 모습 예시": ["Example", "示例", "Exemple", "Beispiel"],
+  "필기 보기": ["Show", "显示", "Afficher", "Anzeigen"],
+  "손글씨": ["Handwriting", "手写", "Manuscrit", "Handschrift"],
+  "글꼴": ["Type", "字体", "Police", "Schrift"],
+  "손으로 대충 쓴 수식 세 줄이 같은 자리에서 깔끔한 글꼴로 바뀌는 예시": ["Example of three scribbled equations turning into clean type in place", "三行潦草公式在原处变成整齐字体的示例", "Exemple : trois équations griffonnées remises au net sur place", "Beispiel: drei gekritzelte Formeln werden an Ort und Stelle sauber gesetzt"],
+  "잉키의 설명": ["Inky explains", "Inky 讲解", "Inky explique", "Inky erklärt"],
   "내 강의자료 위에<br>그려 가며 설명해요": ["Explained by drawing<br>on your own notes", "在你的讲义上<br>边画边讲", "Des explications dessinées<br>sur votre cours", "Erklärt und gezeichnet,<br>direkt auf deinem Skript"],
   "답만 알려 주지 않아요. 짚고, 적고, 그려 가며 왜 그런지 이해시켜요.": ["More than the answer: Inky points, writes and draws to show you why.", "不只告诉你答案，还会边指边写边画，让你明白为什么。", "Plus qu’une réponse : Inky pointe, écrit et dessine pour montrer pourquoi.", "Mehr als die Antwort: Inky zeigt, schreibt und zeichnet, damit du das Warum verstehst."],
   "레이저로 짚으며 말로 설명": ["Talks you through it with a laser pointer", "用激光笔边指边讲", "Explique à voix haute, pointeur laser à l’appui", "Erklärt laut und zeigt mit dem Laserpointer"],
@@ -574,6 +619,36 @@ try {
       <path d="M113 106 q-10 14 -14 30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/></svg>`;
   }
   ['inkyStory', 'inkyFinal'].forEach(id => document.getElementById(id).innerHTML = inky());
+
+  // ---------- 글꼴로 바꾸기 카드: 손글씨가 써진 뒤 줄마다 글꼴로 바뀐다 ----------
+  // 획은 그려 둔 예시이고 AI를 부르지 않는다. 바뀐 글은 앱·웹이 실제로 적는 꼴(한 줄 유니코드 식)로만 둔다.
+  (() => {
+    const box = document.getElementById('tidy'), svg = box.querySelector('.ink');
+    const INK = [["M118 12C117 9 115 -1 112 -2C109 -3 104 -1 101 5C99 11 97 20 95 33C93 46 91 65 89 84C87 102 84 128 81 144C79 159 77 171 74 178C70 185 66 186 63 185C60 185 57 176 55 174","M122 21C122 19 124 14 126 13C128 12 132 11 133 13C135 14 136 18 135 21C134 25 131 30 128 35C126 39 119 46 119 48C118 50 122 47 125 47C128 47 134 48 136 48","M110 149C109 150 105 152 103 155C101 159 99 165 99 170C99 175 99 181 100 184C102 186 104 187 106 186C108 185 111 182 113 178C114 174 115 166 116 162C116 157 115 153 114 151C112 149 109 150 109 150","M148 104C150 103 155 100 158 102C161 104 163 109 165 116C167 122 169 134 171 139C174 145 177 150 180 150C183 151 189 144 191 143","M192 99C190 102 185 109 179 115C174 122 165 131 159 138C153 144 146 151 143 154","M208 72C208 71 210 65 212 64C214 63 219 62 220 64C222 65 223 69 222 73C221 77 217 83 214 87C211 92 204 99 204 101C203 103 207 100 210 100C213 100 221 101 223 102","M282 110C280 109 274 101 269 102C264 103 256 110 253 116C249 123 247 134 248 140C249 146 254 153 258 153C262 154 268 150 273 144C277 139 282 123 284 118","M296 47C294 54 291 77 289 93C286 108 282 128 281 138C281 148 283 151 285 153C287 154 293 148 294 147","M308 103C310 103 316 99 318 101C321 103 323 109 325 115C327 122 329 133 331 139C334 145 337 150 340 150C343 151 349 144 351 143","M353 99C350 102 345 109 339 115C334 122 325 131 319 137C313 144 306 151 303 153","M384 109C387 109 396 106 404 106C412 105 426 107 430 107","M385 130C388 130 397 129 405 129C412 128 427 126 432 126","M505 81C503 78 498 67 494 67C489 67 480 73 478 78C476 83 478 92 482 99C485 106 496 111 498 119C501 126 500 138 497 143C494 149 485 153 480 153C475 152 468 147 467 141C467 135 472 123 477 116C483 109 494 104 499 98C504 91 505 82 506 79","M544 52C541 61 533 88 528 106C522 124 513 153 510 162","M563 80C565 78 573 70 577 70C582 71 589 76 590 82C592 87 587 98 584 103C580 107 569 108 570 110C570 112 583 112 586 116C589 120 592 130 590 137C588 143 580 154 574 156C569 158 558 149 554 148"],["M79 253C77 256 70 264 67 271C65 278 65 290 67 295C68 300 74 302 78 301C82 300 87 294 90 289C93 283 96 269 97 269C97 269 94 283 95 289C96 294 99 300 103 301C107 302 114 299 118 295C122 291 126 282 127 275C128 268 122 257 121 253","M146 219C147 218 148 212 150 211C153 210 157 210 159 211C160 213 161 216 160 220C158 224 155 230 152 235C149 239 142 246 141 248C140 250 144 247 147 247C150 247 158 249 160 249","M186 262C190 262 199 259 207 259C214 259 228 261 232 261","M187 283C190 283 199 283 207 282C214 282 229 280 234 280","M278 203C277 211 274 235 273 251C271 267 268 291 267 299","M303 249C300 251 292 262 287 266C282 270 273 271 273 274C273 277 281 279 286 283C290 287 300 296 302 299","M348 202C346 211 338 238 332 256C327 274 317 303 314 312","M361 260C361 264 362 275 362 283C361 291 359 303 359 307","M362 275C365 273 371 260 375 258C379 257 384 258 385 266C386 273 383 297 383 304","M386 277C388 274 396 260 400 258C404 256 408 259 410 265C411 272 408 291 409 298C410 304 416 303 417 304"],["M70 393C70 397 70 411 71 417C73 423 76 428 80 429C83 430 88 427 93 421C97 415 105 398 108 393","M110 391C108 398 103 417 98 429C93 441 87 457 81 465C76 473 70 476 66 477C62 477 60 468 59 467","M136 400C139 400 149 397 156 397C164 397 178 399 182 399","M136 421C140 421 149 421 157 420C164 420 179 418 184 418","M213 440C215 433 223 417 229 401C235 386 246 349 251 348C255 346 255 377 258 392C260 407 266 431 268 439","M225 407C228 406 237 403 244 403C250 403 262 404 266 405","M343 398C341 397 335 389 331 390C326 391 318 398 315 405C311 411 310 422 311 428C313 433 317 438 322 439C327 439 338 432 342 431","M375 396C372 398 362 401 359 407C355 413 353 425 354 431C355 438 360 442 365 443C369 444 377 441 381 436C385 430 388 419 387 413C387 406 382 400 379 397C376 395 371 397 369 397","M429 395C427 394 420 390 416 391C412 392 405 398 405 401C404 405 409 409 412 412C416 416 423 418 424 422C425 426 423 435 418 437C414 439 402 437 398 436","M471 331C469 336 459 348 455 359C451 371 448 388 447 401C446 415 448 432 451 441C453 451 460 456 462 459","M494 395C492 398 484 406 482 412C480 419 480 430 482 435C484 440 489 442 493 441C496 440 501 434 504 429C507 424 509 410 510 410C511 410 508 424 509 429C510 434 513 440 516 441C520 442 527 439 530 435C534 431 538 423 539 416C540 410 534 399 534 395","M574 360C573 367 567 390 566 402C564 414 561 426 562 432C563 439 568 440 571 440C574 440 580 434 581 433","M554 389C556 389 563 387 569 387C574 387 583 387 586 387","M607 414C610 414 620 412 627 412C634 412 645 413 649 413","M631 391C631 395 629 406 628 414C626 422 624 433 623 437","M704 390C701 391 691 393 686 398C682 402 677 412 677 418C677 425 681 435 686 438C690 442 699 441 705 438C711 436 719 429 722 422C724 416 723 405 720 399C717 394 708 392 706 390","M713 361C711 370 705 395 701 413C697 430 691 459 689 468","M753 333C755 338 763 348 765 359C767 371 767 387 765 401C764 415 759 433 755 443C750 453 742 458 740 461"]];
+    const TEXT = [['∫₀² x² dx = 8/3', 142], ['ω² = k/m', 292], ['y = A cos(ωt + φ)', 432]];
+    svg.innerHTML = '<path class="rule" d="M0 200H830M0 345H830M0 490H830"/>' + INK.map((line, n) => `<g class="row"><g>${line.map(d => `<path pathLength="1" d="${d}"/>`).join('')}</g><text x="60" y="${TEXT[n][1]}">${TEXT[n][0]}</text></g>`).join('');
+    const rows = [...svg.querySelectorAll('.row')], paths = [...svg.querySelectorAll('.row path')], segs = [...box.querySelectorAll('.sp-seg button')];
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let timers = [];
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const mark = k => segs.forEach(b => b.classList.toggle('on', b.dataset.tidy === k));
+    const tidy = () => { mark('1'); rows.forEach((r, n) => later(calm ? 0 : n * 350, () => r.classList.add('done'))); };
+    function show(k) {
+      timers.forEach(clearTimeout); timers = [];
+      paths.forEach(p => { p.getAnimations().forEach(a => a.cancel()); p.style.strokeDashoffset = 0; });
+      if (k === '1') return tidy();
+      mark('0'); rows.forEach(r => r.classList.remove('done'));
+    }
+    function play() {
+      show('0'); if (calm) return;
+      let at = 200;
+      paths.forEach(p => { const ms = 40 + p.getTotalLength() * .45; p.animate({strokeDashoffset: [1, 0]}, {duration: ms, delay: at, fill: 'backwards'}); at += ms + 25; });
+      later(at + 700, tidy);
+    }
+    segs.forEach(b => b.addEventListener('click', () => show(b.dataset.tidy)));
+    const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen.disconnect(); play(); } }, {threshold: .5});
+    seen.observe(svg);
+  })();
 
   // ---------- 3D 카드: 앱의 3D 창처럼 돌려 보고 P를 옮겨 보기 ----------
   (() => {
