@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Playground | Notrix</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Notrix Playground">
+<meta property="og:image" content="https://notrixai.com/draw/card-1.png">
+<link rel="icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/draw/play.css?v=ff136246"></head><body data-s="list">
+<main id="all"><header><a href="/" target="_top" aria-label="Notrix"><img src="/assets/notrix-logo.png" alt="Notrix" width="85" height="32"></a></header></main>
+<section id="toy" hidden>
+ <canvas id="board"></canvas>
+ <div id="top"><button id="up" aria-label="목록"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="title"></h1></div>
+ <div id="stage"></div>
+ <div id="sheet">
+  <p id="msg" role="status"></p>
+  <label id="range"><span></span><input type="range"></label>
+  <div id="ctl"></div>
+  <button id="hear"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></svg>설명 듣기</button>
+ </div>
+ <div id="talk"><div><span id="face"></span><p aria-live="polite"></p><button id="leave" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><button id="hold" aria-label="멈추기"><svg class="go" viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></svg><svg class="stop" viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14" stroke-width="3.500"/></svg></button><span><i></i></span></div></div>
+ <div id="end"><button id="photo">사진 올리기</button><button id="pdf">PDF 올리기</button><a id="own" href="/app/#" target="_top">내 자료 올리기</a><div><button id="redo">다시 해 보기</button><button id="more">다른 놀이</button></div><p id="note" role="status"></p></div>
+</section>
+<script type="module" src="/draw/play.js?v=a28f4003"></script></body></html>
