@@ -1,6 +1,6 @@
-@font-face{font-family:PT;font-weight:500;src:url(q-500.woff2?v=dda36eda)}
-@font-face{font-family:PT;font-weight:600;src:url(q-600.woff2?v=4e9c96ea)}
-@font-face{font-family:PT;font-weight:700;src:url(q-700.woff2?v=324d98c3)}
+@font-face{font-family:PT;font-weight:500;src:url(q-500.woff2?v=b273ff08)}
+@font-face{font-family:PT;font-weight:600;src:url(q-600.woff2?v=4c6f8a28)}
+@font-face{font-family:PT;font-weight:700;src:url(q-700.woff2?v=7c78400a)}
 @font-face{font-family:IM;src:url(q-im.woff2?v=300ef10d)}
 @font-face{font-family:IM;font-style:italic;src:url(q-im-italic.woff2?v=91074ddf)}
 :root{color-scheme:light;--ink:#17181c;--bg:#dfe6f3;--violet:#6b3fe0}
