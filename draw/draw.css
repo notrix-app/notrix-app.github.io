@@ -1,7 +1,7 @@
-@font-face{font-family:PT;font-weight:500;src:url(q-500.woff2?v=b273ff08)}
-@font-face{font-family:PT;font-weight:600;src:url(q-600.woff2?v=4c6f8a28)}
-@font-face{font-family:PT;font-weight:700;src:url(q-700.woff2?v=7c78400a)}
-@font-face{font-family:IM;src:url(q-im.woff2?v=300ef10d)}
+@font-face{font-family:PT;font-weight:500;src:url(q-500.woff2?v=3c72016b)}
+@font-face{font-family:PT;font-weight:600;src:url(q-600.woff2?v=21f8a960)}
+@font-face{font-family:PT;font-weight:700;src:url(q-700.woff2?v=c3d58a87)}
+@font-face{font-family:IM;src:url(q-im.woff2?v=c788dd26)}
 @font-face{font-family:IM;font-style:italic;src:url(q-im-italic.woff2?v=91074ddf)}
 :root{color-scheme:light;--ink:#17181c;--bg:#dfe6f3;--violet:#6b3fe0}
 *{box-sizing:border-box;margin:0;min-width:0}
@@ -53,16 +53,15 @@ html:not(:lang(ko)) h1{font-size:clamp(27px,8vw,36px)}html:lang(zh) body{word-br
 /* 새해에는 해돋이가 맨 앞이다. 주소의 번호(/draw/8)는 그대로 둔다 */
 #list button:nth-child(8){order:-1}[data-s=ready] #list button:nth-child(8){grid-column:1/3;font-size:24px}
 
-/* 그림이 끝난 뒤의 설명(talks.js가 있는 식만): 질문과 '설명 듣기' → 설명 → 내 문제 올리기 */
+/* 그림이 끝난 뒤의 설명(talks.js가 있는 식만): 질문과 '설명 듣기' → 설명 → 눌러서 묻기(ask.css) */
 #ask,#talk,#end,#board,#others,body:not(.tells) #ask{display:none}
 [data-s=done].tells :is(#list,#own){display:none}[data-s=done].tells #others{display:block}
 [data-s=done].tells #ask{display:grid;gap:14px;background:var(--ink);color:#fff;border-radius:28px;padding:18px 14px 14px}#ask p{font-size:21px;line-height:1.3;letter-spacing:-.03em;padding:0 6px}
-#hear,#photo{display:flex;align-items:center;justify-content:center;gap:9px;height:60px;border-radius:30px;background:var(--violet);color:#fff;font-weight:700;font-size:19px}#hear svg{width:19px}
-[data-s=done].tells #after{grid-template-columns:repeat(3,1fr)}[data-s=done].tells #after :is(button,#send),#end div button{height:48px;border-radius:24px;padding:0 4px;font-weight:600;font-size:16px;background:#ffffff8c;color:var(--ink);gap:6px}[data-s=done].tells #send svg{width:19px}
-[data-s=end] #panel>:not(#end,#note){display:none}[data-s=end] #end{display:grid;gap:9px}#pdf{height:56px;border-radius:28px;background:#fff;font-size:18px}#end div{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}
-.native[data-s=end] #panel>#own{display:flex;order:-1;height:60px;border-radius:30px;background:var(--violet);color:#fff;font-weight:700;font-size:19px;text-decoration:none}.native :is(#photo,#pdf){display:none}
-[data-s=talk][data-f]{--bg:#f6f6f7}[data-s=talk] :is(h1,#stage),[data-s=talk] #panel>:not(#talk){display:none}[data-s=talk][data-f] header img{filter:none}
-[data-s=talk] #board{display:flex;flex-direction:column;flex:1;min-height:0;margin:14px 16px 12px;overflow:hidden;background:#fff;border-radius:24px;box-shadow:0 2px 14px #1b2a5514}
+#hear{display:flex;align-items:center;justify-content:center;gap:9px;height:60px;border-radius:30px;background:var(--violet);color:#fff;font-weight:700;font-size:19px}#hear svg{width:19px}
+[data-s=done].tells #after{grid-template-columns:repeat(3,1fr)}[data-s=done].tells #after :is(button,#send){height:48px;border-radius:24px;padding:0 4px;font-weight:600;font-size:16px;background:#ffffff8c;color:var(--ink);gap:6px}[data-s=done].tells #send svg{width:19px}
+[data-s=end] #panel>:not(#end){display:none}[data-s=end] #end{display:grid;gap:9px;background:#fff;border-radius:26px;padding:16px 14px 8px;box-shadow:0 2px 14px #1b2a5514}
+[data-s=talk][data-f],[data-s=end][data-f]{--bg:#f6f6f7}:is([data-s=talk],[data-s=end]) :is(h1,#stage),[data-s=talk] #panel>:not(#talk){display:none}:is([data-s=talk],[data-s=end])[data-f] header img{filter:none}
+[data-s=talk] #board,[data-s=end] #board{display:flex;flex-direction:column;flex:1;min-height:0;margin:14px 16px 12px;overflow:hidden;background:#fff;border-radius:24px;box-shadow:0 2px 14px #1b2a5514}
 #board div{position:relative;z-index:1;font:30px/1.3 IM;text-align:center;padding:20px 0 4px}#board .small{font-size:clamp(20px,6.6vw,28px)}#board b{font-weight:400;border-radius:8px;padding:2px 3px}#board .hot{background:#ffe1dd;color:#c9362c}
 #board svg{flex:1;min-height:0;width:100%;overflow:visible}#board .m{font:italic 18px IM;fill:#62656f}#board .n{font:20px IM}#board .t{font:22px IM;fill:#c9362c}#board .i{font-style:italic}
 [data-s=talk] #talk{display:grid;gap:12px;background:#262a3a;color:#fff;border-radius:28px;padding:16px 16px 14px}#talk div{display:flex;gap:13px;align-items:center}
@@ -70,6 +69,18 @@ html:not(:lang(ko)) h1{font-size:clamp(27px,8vw,36px)}html:lang(zh) body{word-br
 #talk p{flex:1;font-size:19px;font-weight:500;line-height:1.38;letter-spacing:-.025em;min-height:53px;align-content:center;text-wrap:balance}
 #leave,#hold{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}#leave{margin:-4px -6px 0 0}#hold{background:#ffffff24}#talk button svg{width:22px}.on #hold .go,body:not(.on) #hold .stop{display:none}
 #talk div>span:not(#face){flex:1;height:4px;border-radius:2px;background:#ffffff26;overflow:hidden}#talk i{display:block;height:100%;background:#a98bff;transform-origin:0 50%}
-html:not(:lang(ko)) #ask p{font-size:19px}html:not(:lang(ko)) #talk p{font-size:17px}html:not(:lang(ko)) #end div button,html:not(:lang(ko)) [data-s=done].tells #after button{font-size:14px;letter-spacing:-.03em}html:not(:lang(ko)) [data-s=done].tells #send svg{display:none}
-@media(min-width:1000px) and (min-height:600px){[data-s=talk] #board{grid-column:2;grid-row:2/4;margin:24px 0 48px}[data-s=talk] #panel{grid-row:2/4;align-self:center}}
-[data-f=firework] :is(#after :is(button,#send),#end div button){background:#ffffffd9!important}
+html:not(:lang(ko)) #ask p{font-size:19px}html:not(:lang(ko)) #talk p{font-size:17px}html:not(:lang(ko)) [data-s=done].tells #after button{font-size:14px;letter-spacing:-.03em}html:not(:lang(ko)) [data-s=done].tells #send svg{display:none}
+@media(min-width:1000px) and (min-height:600px){:is([data-s=talk],[data-s=end]) #board{grid-column:2;grid-row:2/4;margin:24px 0 48px}:is([data-s=talk],[data-s=end]) #panel{grid-row:2/4;align-self:center}}
+[data-f=firework] :is(#after :is(button,#send)){background:#ffffffd9!important}
+
+/* 설명이 끝난 자리의 질문 칸(ask.js) */
+#end #what{font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.03em;padding:2px 4px 1px}
+#rows{display:grid;gap:8px}#rows:empty{display:none}#rows button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:7px 14px 7px 16px;border-radius:15px;background:#eef0f5;color:#17181c;font-weight:600;font-size:16.5px;line-height:1.25;letter-spacing:-.025em;text-align:left}#rows button::after{content:'';flex:none;width:8px;height:8px;border:solid #8a90a2;border-width:2.2px 2.2px 0 0;transform:rotate(45deg)}#rows button:active{background:#e3e6ee}
+#typed{display:flex;align-items:center;height:50px;border-radius:15px;border:1.5px solid #d5d9e4;padding:0 5px 0 15px}#typed:focus-within{border-color:#6b3fe0}#typed input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-weight:600;font-size:16.5px;letter-spacing:-.02em;color:#17181c;padding:0}#typed input::placeholder{color:#70778a;opacity:1}
+#typed button{flex:none;width:39px;height:39px;border-radius:12px;background:#c5cad7;color:#fff;display:grid;place-items:center;padding:0}#typed svg{width:21px}#typed.ready button{background:#6b3fe0}
+#foot{display:flex;justify-content:center;gap:4px}#foot button{min-height:34px;padding:0 12px;color:#5d6477;font-weight:600;font-size:15px;letter-spacing:-.02em;background:none}
+#me{justify-self:end;background:#eee8ff;color:#4a25b8;font-weight:600;border-radius:15px;padding:9px 14px;font-size:16px;line-height:1.3;letter-spacing:-.02em}#reply{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;padding:2px 4px 3px 2px}#reply svg{width:38px;height:42px;stroke:none}#reply p{font-size:17px;font-weight:500;line-height:1.45;letter-spacing:-.025em;text-wrap:pretty;align-self:center}
+body:not(.answering) #me,body:not(.answering,.answered) #reply,:is(.answering,.answered) #what,.answering :is(#rows,#typed,#foot){display:none!important}
+html:not(:lang(ko)) :is(#reply p,#rows button,#typed input){font-size:16px}
+@media(max-height:620px){#rows{gap:6px}#rows button{min-height:42px;padding-block:5px}#typed{height:44px}#typed button{width:34px;height:34px}#foot button{min-height:28px}#reply p{font-size:16px;line-height:1.35}}
+@media(max-height:520px){#end #what{display:none}#end{padding-top:10px!important}#rows button{min-height:38px}#typed{height:40px}}
