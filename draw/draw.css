@@ -1,7 +1,7 @@
-@font-face{font-family:PT;font-weight:500;src:url(q-500.woff2?v=f655b23c)}
-@font-face{font-family:PT;font-weight:600;src:url(q-600.woff2?v=07d7738c)}
-@font-face{font-family:PT;font-weight:700;src:url(q-700.woff2?v=1aa309ae)}
-@font-face{font-family:IM;src:url(q-im.woff2?v=27716f8a)}
+@font-face{font-family:PT;font-weight:500;src:url(q-500.woff2?v=09f7beda)}
+@font-face{font-family:PT;font-weight:600;src:url(q-600.woff2?v=4692972a)}
+@font-face{font-family:PT;font-weight:700;src:url(q-700.woff2?v=c6ccc96a)}
+@font-face{font-family:IM;src:url(q-im.woff2?v=7a9fecce)}
 @font-face{font-family:IM;font-style:italic;src:url(q-im-italic.woff2?v=91074ddf)}
 :root{color-scheme:light;--ink:#17181c;--bg:#dfe6f3;--violet:#6b3fe0}
 *{box-sizing:border-box;margin:0;min-width:0}
@@ -52,3 +52,23 @@ html:not(:lang(ko)) h1{font-size:clamp(27px,8vw,36px)}html:lang(zh) body{word-br
 [data-f=sunrise]:not(.risen) :is(h1,#own){color:#fff}[data-f=sunrise]:not(.risen) header img{filter:brightness(0) invert(1)}[data-f=sunrise]:not(.risen):not([data-s=ready]) #list button:not([aria-current=true]){color:#c3c8ee}
 /* 새해에는 해돋이가 맨 앞이다. 주소의 번호(/draw/8)는 그대로 둔다 */
 #list button:nth-child(8){order:-1}[data-s=ready] #list button:nth-child(8){grid-column:1/3;font-size:24px}
+
+/* 그림이 끝난 뒤의 설명(talks.js가 있는 식만): 질문과 '설명 듣기' → 설명 → 내 문제 올리기 */
+#ask,#talk,#end,#board,#others,body:not(.tells) #ask{display:none}
+[data-s=done].tells :is(#list,#own){display:none}[data-s=done].tells #others{display:block}
+[data-s=done].tells #ask{display:grid;gap:14px;background:var(--ink);color:#fff;border-radius:28px;padding:18px 14px 14px}#ask p{font-size:21px;line-height:1.3;letter-spacing:-.03em;padding:0 6px}
+#hear,#photo{display:flex;align-items:center;justify-content:center;gap:9px;height:60px;border-radius:30px;background:var(--violet);color:#fff;font-weight:700;font-size:19px}#hear svg{width:19px}
+[data-s=done].tells #after{grid-template-columns:repeat(3,1fr)}[data-s=done].tells #after :is(button,#send),#end div button{height:48px;border-radius:24px;padding:0 4px;font-weight:600;font-size:16px;background:#ffffff8c;color:var(--ink);gap:6px}[data-s=done].tells #send svg{width:19px}
+[data-s=end] #panel>:not(#end,#note){display:none}[data-s=end] #end{display:grid;gap:9px}#pdf{height:56px;border-radius:28px;background:#fff;font-size:18px}#end div{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}
+.native[data-s=end] #panel>#own{display:flex;order:-1;height:60px;border-radius:30px;background:var(--violet);color:#fff;font-weight:700;font-size:19px;text-decoration:none}.native :is(#photo,#pdf){display:none}
+[data-s=talk][data-f]{--bg:#f6f6f7}[data-s=talk] :is(h1,#stage),[data-s=talk] #panel>:not(#talk){display:none}[data-s=talk][data-f] header img{filter:none}
+[data-s=talk] #board{display:flex;flex-direction:column;flex:1;min-height:0;margin:14px 16px 12px;overflow:hidden;background:#fff;border-radius:24px;box-shadow:0 2px 14px #1b2a5514}
+#board div{position:relative;z-index:1;font:30px/1.3 IM;text-align:center;padding:20px 0 4px}#board b{font-weight:400;border-radius:8px;padding:2px 3px}#board .hot{background:#ffe1dd;color:#c9362c}
+#board svg{flex:1;min-height:0;width:100%;overflow:visible}#board .m{font:italic 18px IM;fill:#62656f}#board .n{font:20px IM}#board .t{font:22px IM;fill:#c9362c}#board .i{font-style:italic}
+[data-s=talk] #talk{display:grid;gap:12px;background:#262a3a;color:#fff;border-radius:28px;padding:16px 16px 14px}#talk div{display:flex;gap:13px;align-items:center}
+#face{flex:none;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center}#face svg{height:44px}
+#talk p{flex:1;font-size:19px;font-weight:500;line-height:1.38;letter-spacing:-.025em;min-height:53px;align-content:center;text-wrap:balance}
+#leave,#hold{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}#leave{margin:-4px -6px 0 0}#hold{background:#ffffff24}#talk button svg{width:22px}.on #hold .go,body:not(.on) #hold .stop{display:none}
+#talk div>span:not(#face){flex:1;height:4px;border-radius:2px;background:#ffffff26;overflow:hidden}#talk i{display:block;height:100%;background:#a98bff;transform-origin:0 50%}
+html:not(:lang(ko)) #ask p{font-size:19px}html:not(:lang(ko)) #talk p{font-size:17px}html:not(:lang(ko)) #end div button,html:not(:lang(ko)) [data-s=done].tells #after button{font-size:14px;letter-spacing:-.03em}html:not(:lang(ko)) [data-s=done].tells #send svg{display:none}
+@media(min-width:1000px) and (min-height:600px){[data-s=talk] #board{grid-column:2;grid-row:2/4;margin:24px 0 48px}[data-s=talk] #panel{grid-row:2/4;align-self:center}}
