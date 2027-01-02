@@ -4,19 +4,21 @@
 <meta property="og:title" content="Notrix Playground">
 <meta property="og:image" content="https://notrixai.com/draw/card-1.png">
 <link rel="icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/draw/play.css?v=8bae0277"></head><body data-s="list">
-<main id="all"><header><a href="/" target="_top" aria-label="Notrix"><img src="/assets/notrix-logo.png" alt="Notrix" width="85" height="32"></a></header></main>
+<link rel="stylesheet" href="/draw/play.css?v=1d8e9173"></head><body data-s="list">
+<main id="all"><header><a href="/" target="_top" aria-label="Notrix"><img src="/assets/notrix-logo.png" alt="Notrix" width="85" height="32"></a><a class="home" href="/app/" target="_top" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.500V20h4.500v-5.500h3V20H18V9.500"/></svg></a></header></main>
 <section id="toy" hidden>
- <canvas id="board"></canvas>
- <div id="top"><button id="up" aria-label="목록"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="title"></h1></div>
+ <canvas id="solid"></canvas><canvas id="board"></canvas>
+ <div id="top"><button id="up" aria-label="목록"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><a class="home" href="/app/" target="_top" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.500V20h4.500v-5.500h3V20H18V9.500"/></svg></a></div>
  <div id="stage"></div>
  <div id="sheet">
-  <p id="msg" role="status"></p>
+  <div><h1 id="title"></h1><p id="msg" role="status"></p></div>
+  <table id="facts"><tbody></tbody></table>
   <label id="range"><span></span><input type="range"></label>
+  <div id="eq" aria-hidden="true"></div>
   <div id="ctl"></div>
   <button id="hear"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></svg>설명 듣기</button>
  </div>
  <div id="talk"><div><span id="face"></span><p aria-live="polite"></p><button id="leave" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><button id="hold" aria-label="멈추기"><svg class="go" viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></svg><svg class="stop" viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14" stroke-width="3.500"/></svg></button><span><i></i></span></div></div>
  <div id="end"></div>
 </section>
-<script type="module" src="/draw/play.js?v=8b52c8e8"></script></body></html>
+<script type="module" src="/draw/play.js?v=dc2a47c4"></script></body></html>
